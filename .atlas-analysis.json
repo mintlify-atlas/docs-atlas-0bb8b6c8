@@ -1,0 +1,171 @@
+{
+  "projectType": "frontend",
+  "projectName": "FlowX.AI UI Toolkits",
+  "projectDescription": "Versioned Storybook component libraries for Angular and React UI toolkits in the FlowX.AI platform",
+  "theme": "palm",
+  "primaryColor": "#FDB913",
+  "lightColor": "#FFE082",
+  "darkColor": "#F57C00",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "getting-started",
+              "versions"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/installation",
+              "guides/usage",
+              "guides/theming",
+              "guides/best-practices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Angular Toolkit",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "angular/overview",
+              "angular/installation"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "angular/button",
+              "angular/chat",
+              "angular/icon",
+              "angular/message"
+            ]
+          },
+          {
+            "group": "Containers",
+            "pages": [
+              "angular/accordion",
+              "angular/card",
+              "angular/modal",
+              "angular/tab-bar"
+            ]
+          },
+          {
+            "group": "Form Controls",
+            "pages": [
+              "angular/form-controls/input",
+              "angular/form-controls/textarea",
+              "angular/form-controls/checkbox",
+              "angular/form-controls/radio",
+              "angular/form-controls/segmented-button",
+              "angular/form-controls/select",
+              "angular/form-controls/multiselect",
+              "angular/form-controls/datepicker",
+              "angular/form-controls/slider",
+              "angular/form-controls/switch"
+            ]
+          },
+          {
+            "group": "Navigation",
+            "pages": [
+              "angular/breadcrumbs",
+              "angular/stepper"
+            ]
+          },
+          {
+            "group": "Other Components",
+            "pages": [
+              "angular/document-preview",
+              "angular/file-upload",
+              "angular/nested-select",
+              "angular/spinner",
+              "angular/toast",
+              "angular/tooltip"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "React Toolkit",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "react/overview",
+              "react/installation"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "react/accordion",
+              "react/button",
+              "react/card",
+              "react/chat",
+              "react/choices",
+              "react/icon",
+              "react/message",
+              "react/text-entry"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Migration",
+        "groups": [
+          {
+            "group": "Version Migration",
+            "pages": [
+              "migration/overview",
+              "migration/v4-to-v5",
+              "migration/breaking-changes"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multiple versioned releases (4.7.x and 5.x)",
+    "Angular and React UI toolkit support",
+    "Comprehensive component library with forms, containers, navigation",
+    "Interactive Storybook documentation",
+    "Theme customization support"
+  ],
+  "publicApiSurface": [
+    "Button",
+    "Card",
+    "Accordion",
+    "Modal",
+    "Tab Bar",
+    "Input",
+    "Textarea",
+    "Checkbox",
+    "Radio",
+    "Segmented Button",
+    "Select",
+    "MultiSelect",
+    "Datepicker",
+    "Slider",
+    "Switch",
+    "Chat",
+    "Message",
+    "Icon",
+    "Document Preview",
+    "File Upload",
+    "Nested Select",
+    "Breadcrumbs",
+    "Stepper",
+    "Spinner",
+    "Toast",
+    "Tooltip"
+  ]
+}
