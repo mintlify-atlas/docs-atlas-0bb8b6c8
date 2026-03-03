@@ -1,0 +1,439 @@
+---
+title: Chat
+description: A comprehensive chat interface component with messages, input, header, and reasoning display capabilities.
+---
+
+The Chat component provides a complete chat interface with support for message display, user input, headers, and AI reasoning visualization.
+
+## Basic usage
+
+Create a simple chat interface:
+
+```jsx
+import { 
+  FlxChat, 
+  FlxChatHeader,
+  FlxChatMessages,
+  FlxChatMessage,
+  FlxChatInput 
+} from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function BasicChat() {
+  const [messages, setMessages] = useState([
+    { id: 1, text: 'Hello! How can I help you?', sender: 'bot' }
+  ]);
+  const [input, setInput] = useState('');
+
+  const handleSend = (message) => {
+    if (message.trim()) {
+      setMessages(prev => [...prev, { 
+        id: Date.now(), 
+        text: message, 
+        sender: 'user' 
+      }]);
+      setInput('');
+    }
+  };
+
+  return (
+    <FlxChat>
+      <FlxChatHeader title="Support Chat" />
+      <FlxChatMessages>
+        {messages.map(msg => (
+          <FlxChatMessage 
+            key={msg.id} 
+            message={msg}
+          />
+        ))}
+      </FlxChatMessages>
+      <FlxChatInput 
+        messageInput={input}
+        sendMessage={handleSend}
+        inputPlaceholder="Type a message..."
+      />
+    </FlxChat>
+  );
+}
+```
+
+## Chat with avatars
+
+Display user and bot avatars in messages:
+
+```jsx
+import { FlxChatMessage } from '@flowx/react-ui-toolkit';
+
+function ChatWithAvatars() {
+  const message = {
+    id: 1,
+    text: 'How can I assist you today?',
+    sender: 'bot'
+  };
+
+  const botAvatar = {
+    src: '/images/bot-avatar.png',
+    alt: 'AI Assistant'
+  };
+
+  return (
+    <FlxChatMessage 
+      message={message}
+      chatAvatar={botAvatar}
+    />
+  );
+}
+```
+
+## Chat header with actions
+
+Add interactive elements to the chat header:
+
+```jsx
+import { FlxChatHeader } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function ChatWithHeader() {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  return (
+    <FlxChatHeader
+      chatAvatar={{
+        src: '/images/support-avatar.png',
+        alt: 'Support Team'
+      }}
+      title="Customer Support"
+      subtitle="We typically reply in a few minutes"
+      displayMode="floating"
+      showFullscreenToggle
+      isFullscreen={isFullscreen}
+      onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
+      onNewChat={() => console.log('Starting new chat')}
+      onClose={() => console.log('Closing chat')}
+      newChatLabel="Start new conversation"
+      expandAriaLabel="Expand chat"
+      collapseAriaLabel="Collapse chat"
+      dockAriaLabel="Close chat"
+    />
+  );
+}
+```
+
+<Note>
+The `displayMode` prop controls which header actions are visible: `floating` shows new chat, expand, and dock buttons; `fullscreen` shows expand and new chat; `fill` shows only new chat.
+</Note>
+
+## Message with error handling
+
+Handle and display error states in messages:
+
+```jsx
+import { FlxChatMessage } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function MessageWithError() {
+  const [message, setMessage] = useState({
+    id: 1,
+    text: 'This message failed to send',
+    sender: 'user',
+    hasError: true
+  });
+
+  const handleRegenerate = (msg) => {
+    console.log('Regenerating message:', msg);
+    // Retry sending the message
+  };
+
+  return (
+    <FlxChatMessage
+      message={message}
+      errorMessage="Failed to send message. Please try again."
+      regenerateLabel="Retry"
+      onRegenerate={handleRegenerate}
+    />
+  );
+}
+```
+
+## Chat input customization
+
+Customize the chat input with icons and validation:
+
+```jsx
+import { FlxChatInput } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function CustomChatInput() {
+  const [input, setInput] = useState('');
+  const [isSending, setIsSending] = useState(false);
+
+  const handleSend = async (message) => {
+    if (message.trim().length === 0) return;
+    
+    setIsSending(true);
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    setIsSending(false);
+    setInput('');
+  };
+
+  return (
+    <FlxChatInput
+      messageInput={input}
+      sendMessage={handleSend}
+      inputPlaceholder="Ask me anything..."
+      sendAriaLabel="Send message"
+      sendDisabled={isSending || input.trim().length === 0}
+      maxInputRows={5}
+      sendIconName="send"
+      buttonClassName="custom-send-button"
+      textAreaClassName="custom-textarea"
+    />
+  );
+}
+```
+
+## AI reasoning display
+
+Show AI reasoning process with the ChatReasoning component:
+
+```jsx
+import { FlxChatReasoning } from '@flowx/react-ui-toolkit';
+
+function ChatWithReasoning() {
+  const reasoningData = {
+    steps: [
+      'Analyzing user query...',
+      'Searching knowledge base...',
+      'Formulating response...'
+    ],
+    conclusion: 'Response generated successfully'
+  };
+
+  return (
+    <FlxChatReasoning 
+      reasoning={reasoningData}
+    />
+  );
+}
+```
+
+## Complete chat example
+
+A fully-featured chat implementation:
+
+```jsx
+import { 
+  FlxChat, 
+  FlxChatHeader,
+  FlxChatMessages,
+  FlxChatMessage,
+  FlxChatInput 
+} from '@flowx/react-ui-toolkit';
+import { useState, useRef, useEffect } from 'react';
+
+function CompleteChatApp() {
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState('');
+  const messagesEndRef = useRef(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const handleSend = (message) => {
+    const newMessage = {
+      id: Date.now(),
+      text: message,
+      sender: 'user',
+      timestamp: new Date()
+    };
+    
+    setMessages(prev => [...prev, newMessage]);
+    setInput('');
+
+    // Simulate bot response
+    setTimeout(() => {
+      const botMessage = {
+        id: Date.now() + 1,
+        text: 'Thanks for your message!',
+        sender: 'bot',
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, botMessage]);
+    }, 1000);
+  };
+
+  const handleNewChat = () => {
+    setMessages([]);
+    setInput('');
+  };
+
+  return (
+    <div style={{ height: '600px', display: 'flex', flexDirection: 'column' }}>
+      <FlxChat>
+        <FlxChatHeader
+          title="AI Assistant"
+          subtitle="Online"
+          displayMode="fill"
+          onNewChat={handleNewChat}
+          newChatLabel="New conversation"
+        />
+        
+        <FlxChatMessages style={{ flex: 1, overflowY: 'auto', padding: '16px' }}>
+          {messages.map(msg => (
+            <FlxChatMessage
+              key={msg.id}
+              message={msg}
+              chatAvatar={msg.sender === 'bot' ? {
+                src: '/bot-avatar.png',
+                alt: 'AI Bot'
+              } : undefined}
+            />
+          ))}
+          <div ref={messagesEndRef} />
+        </FlxChatMessages>
+        
+        <FlxChatInput
+          messageInput={input}
+          sendMessage={handleSend}
+          inputPlaceholder="Type your message..."
+          sendAriaLabel="Send message"
+          maxInputRows={4}
+        />
+      </FlxChat>
+    </div>
+  );
+}
+```
+
+## Props
+
+### FlxChatHeader
+
+<ParamField path="chatAvatar" type="{ src: string; alt: string }">
+  Avatar image configuration for the chat header.
+</ParamField>
+
+<ParamField path="showAvatar" type="boolean">
+  Controls avatar visibility. Defaults to true when `chatAvatar` is provided.
+</ParamField>
+
+<ParamField path="title" type="string">
+  The main title text displayed in the header.
+</ParamField>
+
+<ParamField path="subtitle" type="string">
+  Secondary text displayed below the title.
+</ParamField>
+
+<ParamField path="displayMode" type="'fill' | 'floating' | 'fullscreen'" default="fill">
+  Controls which header actions are shown. `floating` includes all actions, `fullscreen` shows expand and new chat, `fill` shows only new chat.
+</ParamField>
+
+<ParamField path="onNewChat" type="() => void">
+  Callback when the new chat button is clicked.
+</ParamField>
+
+<ParamField path="onToggleFullscreen" type="() => void">
+  Callback when the fullscreen toggle button is clicked.
+</ParamField>
+
+<ParamField path="isFullscreen" type="boolean">
+  Current fullscreen state of the chat.
+</ParamField>
+
+<ParamField path="onClose" type="() => void">
+  Callback when the close/dock button is clicked (floating mode).
+</ParamField>
+
+### FlxChatMessage
+
+<ParamField path="message" type="ChatMessage" required>
+  The message object containing text, sender, and other message data.
+</ParamField>
+
+<ParamField path="chatAvatar" type="{ src: string; alt: string }">
+  Avatar configuration for the message sender.
+</ParamField>
+
+<ParamField path="errorMessage" type="string">
+  Error message to display when `message.hasError` is true.
+</ParamField>
+
+<ParamField path="regenerateLabel" type="string">
+  Label for the regenerate button shown in error state.
+</ParamField>
+
+<ParamField path="onRegenerate" type="(message: ChatMessage) => void">
+  Callback when the regenerate button is clicked.
+</ParamField>
+
+### FlxChatInput
+
+<ParamField path="messageInput" type="string" required>
+  The current value of the input field.
+</ParamField>
+
+<ParamField path="sendMessage" type="(message: string) => void" required>
+  Callback fired when a message is sent.
+</ParamField>
+
+<ParamField path="inputPlaceholder" type="string">
+  Placeholder text for the input field.
+</ParamField>
+
+<ParamField path="sendAriaLabel" type="string">
+  Accessible label for the send button.
+</ParamField>
+
+<ParamField path="sendDisabled" type="boolean">
+  Disables the send button.
+</ParamField>
+
+<ParamField path="maxInputRows" type="number">
+  Maximum number of rows for the textarea before scrolling.
+</ParamField>
+
+<ParamField path="sendIconPath" type="string">
+  Custom SVG path for the send icon.
+</ParamField>
+
+<ParamField path="sendIconName" type="FlxIconName">
+  Built-in icon name for the send button.
+</ParamField>
+
+## TypeScript
+
+```typescript
+import type { 
+  ChatProps,
+  ChatHeaderProps,
+  ChatMessageProps,
+  ChatInputProps,
+  ChatMessage 
+} from '@flowx/react-ui-toolkit';
+
+const message: ChatMessage = {
+  id: 1,
+  text: 'Hello',
+  sender: 'user',
+  timestamp: new Date()
+};
+```
+
+## Accessibility
+
+- Semantic HTML with proper ARIA roles
+- Keyboard navigation support
+- Screen reader announcements for new messages
+- Focus management for input field
+- Accessible button labels
+
+<Tip>
+For better user experience, implement auto-scrolling to show new messages and add typing indicators when the bot is composing a response.
+</Tip>

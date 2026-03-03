@@ -1,0 +1,272 @@
+---
+title: Button
+description: A versatile button component with multiple variants and icon support.
+---
+
+The Button component provides a flexible, accessible button that supports different visual styles, icon positioning, and custom content.
+
+## Basic usage
+
+```jsx
+import { FlxButton } from '@flowx/react-ui-toolkit';
+
+function BasicButton() {
+  return (
+    <FlxButton onClick={() => console.log('Clicked!')}>
+      Click me
+    </FlxButton>
+  );
+}
+```
+
+## Variants
+
+The Button component supports three visual variants:
+
+<Tabs>
+  <Tab title="Fill">
+    ```jsx
+    <FlxButton variant="fill">
+      Filled Button
+    </FlxButton>
+    ```
+    
+    The default variant with a solid background color.
+  </Tab>
+  
+  <Tab title="Ghost">
+    ```jsx
+    <FlxButton variant="ghost">
+      Ghost Button
+    </FlxButton>
+    ```
+    
+    A transparent button with a border and hover effects.
+  </Tab>
+  
+  <Tab title="Text">
+    ```jsx
+    <FlxButton variant="text">
+      Text Button
+    </FlxButton>
+    ```
+    
+    A minimal button with no background or border, only text.
+  </Tab>
+</Tabs>
+
+## With icons
+
+Add icons to your buttons in different positions:
+
+```jsx
+import { FlxButton, FlxIcon } from '@flowx/react-ui-toolkit';
+
+function IconButtons() {
+  return (
+    <>
+      {/* Icon on the left */}
+      <FlxButton 
+        variant="fill" 
+        icon="left"
+        iconComponent={<FlxIcon name="plus" />}
+      >
+        Add Item
+      </FlxButton>
+
+      {/* Icon on the right */}
+      <FlxButton 
+        variant="ghost" 
+        icon="right"
+        iconComponent={<FlxIcon name="arrowRight" />}
+      >
+        Next
+      </FlxButton>
+
+      {/* Icon only (center) */}
+      <FlxButton 
+        variant="text" 
+        icon="center"
+        iconComponent={<FlxIcon name="settings" />}
+        aria-label="Settings"
+      />
+    </>
+  );
+}
+```
+
+<Note>
+When using icon-only buttons (`icon="center"`), always provide an `aria-label` for accessibility.
+</Note>
+
+## Button states
+
+Handle different interactive states:
+
+```jsx
+import { useState } from 'react';
+import { FlxButton } from '@flowx/react-ui-toolkit';
+
+function ButtonStates() {
+  const [loading, setLoading] = useState(false);
+
+  const handleClick = async () => {
+    setLoading(true);
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    setLoading(false);
+  };
+
+  return (
+    <>
+      {/* Disabled button */}
+      <FlxButton disabled>
+        Disabled
+      </FlxButton>
+
+      {/* Loading state */}
+      <FlxButton 
+        disabled={loading}
+        onClick={handleClick}
+      >
+        {loading ? 'Loading...' : 'Submit'}
+      </FlxButton>
+    </>
+  );
+}
+```
+
+## Form integration
+
+Use buttons in forms with proper type attributes:
+
+```jsx
+import { FlxButton } from '@flowx/react-ui-toolkit';
+
+function FormWithButtons() {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Form submitted');
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input type="text" placeholder="Enter text" />
+      
+      <FlxButton type="submit" variant="fill">
+        Submit
+      </FlxButton>
+      
+      <FlxButton type="reset" variant="ghost">
+        Reset
+      </FlxButton>
+      
+      <FlxButton type="button" variant="text">
+        Cancel
+      </FlxButton>
+    </form>
+  );
+}
+```
+
+## As child (polymorphic)
+
+Render the button as a different element using the `asChild` prop:
+
+```jsx
+import { FlxButton } from '@flowx/react-ui-toolkit';
+import { Link } from 'react-router-dom';
+
+function LinkButton() {
+  return (
+    <FlxButton asChild variant="fill">
+      <Link to="/dashboard">
+        Go to Dashboard
+      </Link>
+    </FlxButton>
+  );
+}
+```
+
+<Tip>
+The `asChild` prop allows you to style links, custom components, or other elements with button styling while maintaining their semantic meaning.
+</Tip>
+
+## Custom styling
+
+Apply custom classes and styles:
+
+```jsx
+<FlxButton 
+  variant="fill"
+  className="custom-button-class"
+  style={{ borderRadius: '20px' }}
+>
+  Custom Styled Button
+</FlxButton>
+```
+
+## Props
+
+<ParamField path="variant" type="'fill' | 'ghost' | 'text'" default="fill">
+  The visual style variant of the button.
+</ParamField>
+
+<ParamField path="icon" type="'left' | 'right' | 'center' | ''" default="''">
+  Position of the icon within the button. Use `'center'` for icon-only buttons.
+</ParamField>
+
+<ParamField path="iconComponent" type="React.ReactNode">
+  The icon component to render. Typically a `FlxIcon` component.
+</ParamField>
+
+<ParamField path="asChild" type="boolean" default="false">
+  When true, the button renders as its child element while applying button styles.
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the button, preventing interaction.
+</ParamField>
+
+<ParamField path="type" type="'button' | 'submit' | 'reset'" default="button">
+  The button type attribute, important for form handling.
+</ParamField>
+
+<ParamField path="onClick" type="(event: React.MouseEvent) => void">
+  Callback fired when the button is clicked.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the button.
+</ParamField>
+
+<ParamField path="children" type="React.ReactNode">
+  The content to display inside the button.
+</ParamField>
+
+## TypeScript
+
+The Button component is fully typed:
+
+```typescript
+import type { FlxButtonProps, ButtonVariant } from '@flowx/react-ui-toolkit';
+
+const buttonConfig: FlxButtonProps = {
+  variant: 'fill',
+  icon: 'left',
+  onClick: () => console.log('Clicked'),
+};
+
+// Available variant types
+const variants: ButtonVariant[] = ['fill', 'ghost', 'text'];
+```
+
+## Accessibility
+
+- Full keyboard support (Enter and Space keys)
+- Proper focus indicators
+- Disabled state communicated to screen readers
+- Support for `aria-label` and other ARIA attributes
+
+<Warning>
+Avoid using `onClick` events on disabled buttons. Instead, remove the disabled state or provide feedback explaining why the button is disabled.
+</Warning>

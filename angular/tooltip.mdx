@@ -1,0 +1,340 @@
+---
+title: Tooltip
+description: Contextual tooltip component for displaying helpful information on hover or focus
+icon: info
+---
+
+The Tooltip component displays additional information when users hover over or focus on an element.
+
+## Basic usage
+
+```html
+<button flxTooltip="This is a tooltip">
+  Hover me
+</button>
+```
+
+## Properties
+
+<ParamField path="flxTooltip" type="string" required>
+  Tooltip content to display
+</ParamField>
+
+<ParamField path="tooltipPosition" type="'top' | 'bottom' | 'left' | 'right' | 'auto'" default="top">
+  Position of the tooltip relative to the element
+</ParamField>
+
+<ParamField path="tooltipDelay" type="number" default="200">
+  Delay in milliseconds before showing tooltip
+</ParamField>
+
+<ParamField path="tooltipDisabled" type="boolean" default="false">
+  Disables the tooltip
+</ParamField>
+
+<ParamField path="tooltipClass" type="string">
+  Custom CSS class for the tooltip
+</ParamField>
+
+<ParamField path="tooltipShowOnClick" type="boolean" default="false">
+  Show tooltip on click instead of hover
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="Basic tooltips">
+    ```html
+    <button flxTooltip="Save your changes">
+      Save
+    </button>
+
+    <span flxTooltip="This field is required">
+      Username *
+    </span>
+
+    <flx-icon
+      name="info"
+      flxTooltip="Click for more information">
+    </flx-icon>
+    ```
+  </Tab>
+
+  <Tab title="Positions">
+    ```html
+    <button
+      flxTooltip="Tooltip on top"
+      tooltipPosition="top">
+      Top
+    </button>
+
+    <button
+      flxTooltip="Tooltip on bottom"
+      tooltipPosition="bottom">
+      Bottom
+    </button>
+
+    <button
+      flxTooltip="Tooltip on left"
+      tooltipPosition="left">
+      Left
+    </button>
+
+    <button
+      flxTooltip="Tooltip on right"
+      tooltipPosition="right">
+      Right
+    </button>
+
+    <button
+      flxTooltip="Auto-positioned tooltip"
+      tooltipPosition="auto">
+      Auto
+    </button>
+    ```
+  </Tab>
+
+  <Tab title="With delay">
+    ```html
+    <!-- No delay -->
+    <button
+      flxTooltip="Appears immediately"
+      [tooltipDelay]="0">
+      No delay
+    </button>
+
+    <!-- Short delay -->
+    <button
+      flxTooltip="Appears after 200ms"
+      [tooltipDelay]="200">
+      Short delay
+    </button>
+
+    <!-- Long delay -->
+    <button
+      flxTooltip="Appears after 1 second"
+      [tooltipDelay]="1000">
+      Long delay
+    </button>
+    ```
+  </Tab>
+
+  <Tab title="Conditional tooltips">
+    ```html
+    <button
+      [flxTooltip]="getTooltip()"
+      [tooltipDisabled]="!showTooltip">
+      Conditional tooltip
+    </button>
+
+    <button
+      [flxTooltip]="isValid ? 'Submit form' : 'Please fix errors'"
+      [disabled]="!isValid">
+      Submit
+    </button>
+    ```
+
+    ```typescript
+    export class ConditionalTooltip {
+      showTooltip = true;
+      isValid = false;
+
+      getTooltip(): string {
+        return this.showTooltip ? 'Helpful information' : '';
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Form field hints">
+    ```html
+    <flx-input
+      label="Password"
+      type="password"
+      [(ngModel)]="password">
+      <flx-icon
+        name="info"
+        flxTooltip="Password must be at least 8 characters"
+        slot="suffix">
+      </flx-icon>
+    </flx-input>
+
+    <flx-input
+      label="Email"
+      type="email"
+      [(ngModel)]="email">
+      <flx-icon
+        name="help-circle"
+        flxTooltip="We'll never share your email"
+        slot="suffix">
+      </flx-icon>
+    </flx-input>
+    ```
+  </Tab>
+
+  <Tab title="Icon buttons">
+    ```html
+    <div class="toolbar">
+      <button
+        class="icon-button"
+        flxTooltip="Edit"
+        tooltipPosition="bottom">
+        <flx-icon name="edit"></flx-icon>
+      </button>
+
+      <button
+        class="icon-button"
+        flxTooltip="Delete"
+        tooltipPosition="bottom">
+        <flx-icon name="trash"></flx-icon>
+      </button>
+
+      <button
+        class="icon-button"
+        flxTooltip="Share"
+        tooltipPosition="bottom">
+        <flx-icon name="share"></flx-icon>
+      </button>
+    </div>
+    ```
+  </Tab>
+
+  <Tab title="Truncated text">
+    ```html
+    <div
+      class="truncated"
+      [flxTooltip]="fullText"
+      [tooltipDisabled]="!isTruncated">
+      {{ displayText }}
+    </div>
+    ```
+
+    ```typescript
+    export class TruncatedText {
+      fullText = 'This is a very long text that will be truncated...';
+      
+      get displayText(): string {
+        return this.fullText.length > 50
+          ? this.fullText.substring(0, 50) + '...'
+          : this.fullText;
+      }
+
+      get isTruncated(): boolean {
+        return this.fullText.length > 50;
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Click to show">
+    ```html
+    <flx-icon
+      name="question-circle"
+      flxTooltip="Click for help"
+      [tooltipShowOnClick]="true">
+    </flx-icon>
+    ```
+  </Tab>
+</Tabs>
+
+## Custom styling
+
+```html
+<button
+  flxTooltip="Custom styled tooltip"
+  tooltipClass="custom-tooltip">
+  Hover me
+</button>
+```
+
+```css
+.custom-tooltip {
+  background: #1e293b;
+  color: #f1f5f9;
+  font-size: 14px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+```
+
+## Default styling
+
+```css
+flx-tooltip {
+  --flx-tooltip-background: #1f2937;
+  --flx-tooltip-color: #ffffff;
+  --flx-tooltip-font-size: 12px;
+  --flx-tooltip-padding: 6px 12px;
+  --flx-tooltip-border-radius: 4px;
+  --flx-tooltip-max-width: 200px;
+  --flx-tooltip-z-index: 1000;
+  --flx-tooltip-arrow-size: 6px;
+}
+```
+
+## Accessibility
+
+<Note>
+  The Tooltip component ensures accessibility:
+  - `role="tooltip"` for proper semantics
+  - `aria-describedby` links tooltip to trigger element
+  - Shows on focus for keyboard users
+  - Dismisses on Escape key
+  - Screen reader compatible
+  - Respects `prefers-reduced-motion`
+</Note>
+
+## Best practices
+
+- Keep tooltip text concise (under 2 sentences)
+- Use for supplementary information, not critical content
+- Don't hide important instructions in tooltips
+- Ensure tooltips don't cover interactive elements
+- Use consistent positioning within sections
+- Add delays to prevent accidental triggers
+- Don't use tooltips on mobile (use click instead)
+- Provide keyboard access (show on focus)
+- Use `auto` position for edge detection
+
+<Tip>
+  For complex or lengthy explanations, consider using a popover or modal instead of a tooltip.
+</Tip>
+
+<Warning>
+  Never put critical information or actions in tooltips. They should enhance understanding, not be required for basic functionality.
+</Warning>
+
+## When to use tooltips
+
+✅ **Good use cases:**
+- Icon button labels
+- Abbreviated text expansion
+- Form field hints
+- Disabled button explanations
+- Feature descriptions
+- Supplementary information
+
+❌ **Avoid tooltips for:**
+- Critical instructions
+- Error messages
+- Primary actions
+- Mobile interfaces
+- Long-form content
+- Interactive content
+
+## Tooltip vs other components
+
+| Component | Use case |
+|-----------|----------|
+| Tooltip | Brief, supplementary information on hover |
+| Popover | Rich content with interactions |
+| Message | Persistent in-page alerts |
+| Toast | Temporary notifications |
+| Modal | Critical information requiring action |
+
+## Related components
+
+- [Message](/angular/message) - For persistent contextual messages
+- [Icon](/angular/icon) - Often paired with tooltips
+- [Button](/angular/button) - Common tooltip trigger

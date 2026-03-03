@@ -1,0 +1,211 @@
+---
+title: Radio
+description: Radio button component for selecting a single option from a group
+icon: circle-dot
+---
+
+The Radio component allows users to select exactly one option from a set of mutually exclusive choices.
+
+## Basic usage
+
+```html
+<flx-radio-group [(ngModel)]="selectedOption">
+  <flx-radio value="option1" label="Option 1"></flx-radio>
+  <flx-radio value="option2" label="Option 2"></flx-radio>
+  <flx-radio value="option3" label="Option 3"></flx-radio>
+</flx-radio-group>
+```
+
+## Radio button properties
+
+<ParamField path="label" type="string">
+  Label text displayed next to the radio button
+</ParamField>
+
+<ParamField path="value" type="any" required>
+  Value of this radio button option
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables this radio button
+</ParamField>
+
+<ParamField path="checked" type="boolean" default="false">
+  Whether this radio button is selected
+</ParamField>
+
+## Radio group properties
+
+<ParamField path="name" type="string">
+  Name attribute for the radio group (auto-generated if not provided)
+</ParamField>
+
+<ParamField path="value" type="any">
+  Currently selected value in the group
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables all radio buttons in the group
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Marks the group as required
+</ParamField>
+
+<ParamField path="orientation" type="'horizontal' | 'vertical'" default="vertical">
+  Layout direction of radio buttons
+</ParamField>
+
+## Events
+
+<ParamField path="valueChange" type="EventEmitter<any>">
+  Emitted when the selected value changes
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="Basic group">
+    ```html
+    <flx-radio-group
+      [(ngModel)]="paymentMethod"
+      orientation="vertical">
+      <flx-radio value="card" label="Credit Card"></flx-radio>
+      <flx-radio value="paypal" label="PayPal"></flx-radio>
+      <flx-radio value="bank" label="Bank Transfer"></flx-radio>
+    </flx-radio-group>
+
+    <p>Selected: {{ paymentMethod }}</p>
+    ```
+
+    ```typescript
+    export class PaymentComponent {
+      paymentMethod = 'card';
+    }
+    ```
+  </Tab>
+
+  <Tab title="Horizontal layout">
+    ```html
+    <flx-radio-group
+      [(ngModel)]="size"
+      orientation="horizontal">
+      <flx-radio value="small" label="Small"></flx-radio>
+      <flx-radio value="medium" label="Medium"></flx-radio>
+      <flx-radio value="large" label="Large"></flx-radio>
+    </flx-radio-group>
+    ```
+  </Tab>
+
+  <Tab title="With descriptions">
+    ```html
+    <flx-radio-group [(ngModel)]="plan">
+      <flx-radio value="free">
+        <div class="radio-option">
+          <strong>Free Plan</strong>
+          <p>Perfect for getting started</p>
+        </div>
+      </flx-radio>
+
+      <flx-radio value="pro">
+        <div class="radio-option">
+          <strong>Pro Plan - $29/mo</strong>
+          <p>For growing teams</p>
+        </div>
+      </flx-radio>
+
+      <flx-radio value="enterprise">
+        <div class="radio-option">
+          <strong>Enterprise Plan</strong>
+          <p>Advanced features and support</p>
+        </div>
+      </flx-radio>
+    </flx-radio-group>
+    ```
+  </Tab>
+
+  <Tab title="Reactive forms">
+    ```html
+    <form [formGroup]="settingsForm">
+      <flx-radio-group formControlName="theme">
+        <flx-radio value="light" label="Light"></flx-radio>
+        <flx-radio value="dark" label="Dark"></flx-radio>
+        <flx-radio value="auto" label="Auto"></flx-radio>
+      </flx-radio-group>
+
+      <flx-radio-group formControlName="language">
+        <flx-radio value="en" label="English"></flx-radio>
+        <flx-radio value="es" label="Spanish"></flx-radio>
+        <flx-radio value="fr" label="French"></flx-radio>
+      </flx-radio-group>
+    </form>
+    ```
+
+    ```typescript
+    import { FormBuilder, Validators } from '@angular/forms';
+
+    export class SettingsComponent {
+      settingsForm = this.fb.group({
+        theme: ['light', Validators.required],
+        language: ['en', Validators.required]
+      });
+
+      constructor(private fb: FormBuilder) {}
+    }
+    ```
+  </Tab>
+
+  <Tab title="Disabled options">
+    ```html
+    <flx-radio-group [(ngModel)]="subscription">
+      <flx-radio value="basic" label="Basic - $9/mo"></flx-radio>
+      <flx-radio value="pro" label="Pro - $29/mo"></flx-radio>
+      <flx-radio
+        value="enterprise"
+        label="Enterprise - Contact us"
+        [disabled]="true">
+      </flx-radio>
+    </flx-radio-group>
+    ```
+  </Tab>
+</Tabs>
+
+## Styling
+
+```css
+flx-radio {
+  --flx-radio-size: 18px;
+  --flx-radio-border-color: #d1d5db;
+  --flx-radio-checked-border-color: #3b82f6;
+  --flx-radio-checked-background: #3b82f6;
+  --flx-radio-dot-color: #ffffff;
+  --flx-radio-disabled-opacity: 0.5;
+  --flx-radio-spacing: 12px;
+}
+
+flx-radio-group {
+  --flx-radio-group-gap: 12px;
+}
+```
+
+## Accessibility
+
+<Note>
+  The Radio component ensures full accessibility:
+  - Arrow keys navigate between options in a group
+  - Space key selects the focused option
+  - `role="radiogroup"` and `role="radio"` for proper semantics
+  - `aria-checked` reflects the selected state
+  - `aria-required` for required groups
+  - Proper label association
+</Note>
+
+<Tip>
+  Radio buttons are best for 2-5 options. For more options, consider using a [Select](/angular/form-controls/select) component instead.
+</Tip>
+
+## Related components
+
+- [Checkbox](/angular/form-controls/checkbox) - Multiple selection
+- [Segmented Button](/angular/form-controls/segmented-button) - Visual alternative for radio groups
+- [Select](/angular/form-controls/select) - Dropdown for many options

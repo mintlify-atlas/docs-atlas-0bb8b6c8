@@ -1,0 +1,385 @@
+---
+title: Choices
+description: Checkbox and radio button components for selecting single or multiple options in forms.
+---
+
+The Choices components provide accessible checkbox and radio button inputs for forms, with support for grouping, custom icons, and styling.
+
+## Checkboxes
+
+### Basic checkbox
+
+```jsx
+import { FlxCheckbox } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function BasicCheckbox() {
+  const [checked, setChecked] = useState(false);
+
+  return (
+    <FlxCheckbox
+      label="Accept terms and conditions"
+      checked={checked}
+      onCheckedChange={setChecked}
+    />
+  );
+}
+```
+
+### Checkbox group
+
+Group multiple related checkboxes:
+
+```jsx
+import { FlxCheckboxGroup, FlxCheckbox } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function CheckboxGroup() {
+  const [selectedOptions, setSelectedOptions] = useState([]);
+
+  return (
+    <FlxCheckboxGroup value={selectedOptions} onValueChange={setSelectedOptions}>
+      <FlxCheckbox value="option1" label="Email notifications" />
+      <FlxCheckbox value="option2" label="SMS notifications" />
+      <FlxCheckbox value="option3" label="Push notifications" />
+    </FlxCheckboxGroup>
+  );
+}
+```
+
+### Checkbox with custom icons
+
+Customize the checkbox appearance with icons:
+
+```jsx
+import { FlxCheckbox, FlxIcon } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function CustomCheckbox() {
+  const [checked, setChecked] = useState(false);
+
+  return (
+    <FlxCheckbox
+      label="Favorite item"
+      checked={checked}
+      onCheckedChange={setChecked}
+      choiceIconSelected={<FlxIcon name="heart" />}
+      choiceIconUnselected={<FlxIcon name="heartOutline" />}
+    />
+  );
+}
+```
+
+### Reversed label position
+
+Place the label before the checkbox:
+
+```jsx
+<FlxCheckbox
+  label="I agree"
+  reversedLabel
+  checked={false}
+  onCheckedChange={(checked) => console.log(checked)}
+/>
+```
+
+### Disabled checkbox
+
+```jsx
+<FlxCheckbox
+  label="This option is disabled"
+  disabled
+  checked={false}
+/>
+```
+
+## Radio buttons
+
+### Basic radio group
+
+```jsx
+import { FlxRadioGroup, FlxRadio } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function BasicRadioGroup() {
+  const [selectedValue, setSelectedValue] = useState('option1');
+
+  return (
+    <FlxRadioGroup value={selectedValue} onValueChange={setSelectedValue}>
+      <FlxRadio value="option1" label="Option 1" />
+      <FlxRadio value="option2" label="Option 2" />
+      <FlxRadio value="option3" label="Option 3" />
+    </FlxRadioGroup>
+  );
+}
+```
+
+### Radio with custom icons
+
+```jsx
+import { FlxRadioGroup, FlxRadio, FlxIcon } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function CustomRadio() {
+  const [plan, setPlan] = useState('basic');
+
+  return (
+    <FlxRadioGroup value={plan} onValueChange={setPlan}>
+      <FlxRadio 
+        value="basic" 
+        label="Basic Plan - $9/month"
+        choiceIconSelected={<FlxIcon name="checkCircle" />}
+        choiceIconUnselected={<FlxIcon name="circle" />}
+      />
+      <FlxRadio 
+        value="pro" 
+        label="Pro Plan - $29/month"
+        choiceIconSelected={<FlxIcon name="checkCircle" />}
+        choiceIconUnselected={<FlxIcon name="circle" />}
+      />
+    </FlxRadioGroup>
+  );
+}
+```
+
+## Form integration
+
+Use checkboxes and radios in forms:
+
+```jsx
+import { FlxCheckboxGroup, FlxCheckbox, FlxRadioGroup, FlxRadio, FlxButton } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function SurveyForm() {
+  const [interests, setInterests] = useState([]);
+  const [experience, setExperience] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log({
+      interests,
+      experience
+    });
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <h3>What are you interested in?</h3>
+        <FlxCheckboxGroup value={interests} onValueChange={setInterests}>
+          <FlxCheckbox value="development" label="Software Development" />
+          <FlxCheckbox value="design" label="UI/UX Design" />
+          <FlxCheckbox value="marketing" label="Marketing" />
+          <FlxCheckbox value="sales" label="Sales" />
+        </FlxCheckboxGroup>
+      </div>
+
+      <div style={{ marginTop: '24px' }}>
+        <h3>Experience level</h3>
+        <FlxRadioGroup value={experience} onValueChange={setExperience}>
+          <FlxRadio value="beginner" label="Beginner (0-2 years)" />
+          <FlxRadio value="intermediate" label="Intermediate (2-5 years)" />
+          <FlxRadio value="expert" label="Expert (5+ years)" />
+        </FlxRadioGroup>
+      </div>
+
+      <FlxButton type="submit" variant="fill" style={{ marginTop: '24px' }}>
+        Submit Survey
+      </FlxButton>
+    </form>
+  );
+}
+```
+
+## Borderless styling
+
+Remove borders from checkbox and radio groups:
+
+```jsx
+<FlxCheckboxGroup noBorder value={[]} onValueChange={() => {}}>
+  <FlxCheckbox value="1" label="Option 1" />
+  <FlxCheckbox value="2" label="Option 2" />
+</FlxCheckboxGroup>
+
+<FlxRadioGroup noBorder value="" onValueChange={() => {}}>
+  <FlxRadio value="1" label="Option 1" />
+  <FlxRadio value="2" label="Option 2" />
+</FlxRadioGroup>
+```
+
+## Switch component
+
+For toggle switches, use the FlxSwitch component:
+
+```jsx
+import { FlxSwitch, FlxSwitchContainer } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function ToggleSwitch() {
+  const [enabled, setEnabled] = useState(false);
+
+  return (
+    <FlxSwitchContainer labelPosition="end">
+      <FlxSwitch 
+        switchType="toggle"
+        value={enabled}
+        onChange={setEnabled}
+      />
+      <label>Enable notifications</label>
+    </FlxSwitchContainer>
+  );
+}
+```
+
+### Switch with checkbox style
+
+```jsx
+import { FlxSwitch, FlxIcon } from '@flowx/react-ui-toolkit';
+import { useState } from 'react';
+
+function CheckboxSwitch() {
+  const [checked, setChecked] = useState(false);
+
+  return (
+    <FlxSwitch 
+      switchType="checkbox"
+      value={checked}
+      onChange={setChecked}
+      checkboxIcons={{
+        selected: <FlxIcon name="check" />,
+        unselected: null
+      }}
+    />
+  );
+}
+```
+
+## Props
+
+### FlxCheckbox
+
+<ParamField path="label" type="string" required>
+  The label text for the checkbox.
+</ParamField>
+
+<ParamField path="checked" type="boolean">
+  Controls the checked state.
+</ParamField>
+
+<ParamField path="onCheckedChange" type="(checked: boolean) => void">
+  Callback fired when the checked state changes.
+</ParamField>
+
+<ParamField path="choiceIconSelected" type="ReactElement<FlxIconProps>">
+  Custom icon to display when the checkbox is checked.
+</ParamField>
+
+<ParamField path="choiceIconUnselected" type="ReactElement<FlxIconProps>">
+  Custom icon to display when the checkbox is unchecked.
+</ParamField>
+
+<ParamField path="reversedLabel" type="boolean" default="false">
+  When true, positions the label before the checkbox.
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the checkbox.
+</ParamField>
+
+### FlxCheckboxGroup
+
+<ParamField path="value" type="string[]">
+  Array of selected checkbox values.
+</ParamField>
+
+<ParamField path="onValueChange" type="(value: string[]) => void">
+  Callback fired when the selection changes.
+</ParamField>
+
+<ParamField path="noBorder" type="boolean" default="false">
+  Removes borders from the checkbox group container.
+</ParamField>
+
+### FlxRadio
+
+<ParamField path="label" type="string" required>
+  The label text for the radio button.
+</ParamField>
+
+<ParamField path="value" type="string" required>
+  The value of this radio option.
+</ParamField>
+
+<ParamField path="choiceIconSelected" type="ReactElement<FlxIconProps>">
+  Custom icon when the radio is selected.
+</ParamField>
+
+<ParamField path="choiceIconUnselected" type="ReactElement<FlxIconProps>">
+  Custom icon when the radio is unselected.
+</ParamField>
+
+### FlxRadioGroup
+
+<ParamField path="value" type="string">
+  The currently selected radio value.
+</ParamField>
+
+<ParamField path="onValueChange" type="(value: string) => void">
+  Callback fired when the selection changes.
+</ParamField>
+
+<ParamField path="noBorder" type="boolean" default="false">
+  Removes borders from the radio group container.
+</ParamField>
+
+### FlxSwitch
+
+<ParamField path="value" type="boolean">
+  The current switch state.
+</ParamField>
+
+<ParamField path="onChange" type="(value: boolean) => void">
+  Callback fired when the switch state changes.
+</ParamField>
+
+<ParamField path="switchType" type="'toggle' | 'checkbox'" default="toggle">
+  The visual style of the switch.
+</ParamField>
+
+<ParamField path="checkboxIcons" type="{ selected?: ReactElement; unselected?: ReactElement }">
+  Custom icons for checkbox-style switches.
+</ParamField>
+
+## TypeScript
+
+```typescript
+import type { 
+  FlxCheckboxProps, 
+  FlxRadioProps,
+  FlxCheckboxGroupProps,
+  FlxRadioGroupProps,
+  FlxSwitchProps
+} from '@flowx/react-ui-toolkit';
+
+const checkboxConfig: FlxCheckboxProps = {
+  label: 'Accept terms',
+  checked: false,
+  onCheckedChange: (checked) => console.log(checked)
+};
+```
+
+## Accessibility
+
+- Proper ARIA roles and attributes
+- Keyboard navigation (Space to toggle)
+- Focus indicators
+- Label association for screen readers
+- Group semantics for related options
+
+<Warning>
+Always provide a `label` prop for checkboxes and radios. Don't rely solely on surrounding text for context, as this impacts accessibility.
+</Warning>
+
+<Tip>
+Use checkbox groups when users can select multiple options, and radio groups when only one selection is allowed.
+</Tip>

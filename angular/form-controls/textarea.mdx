@@ -1,0 +1,225 @@
+---
+title: Textarea
+description: Multi-line text input component with auto-resize and character count features
+icon: align-left
+---
+
+The Textarea component provides a flexible multi-line text input field with support for labels, validation, auto-resize, and character counting.
+
+## Basic usage
+
+```html
+<flx-textarea
+  label="Description"
+  placeholder="Enter a description..."
+  [(ngModel)]="description">
+</flx-textarea>
+```
+
+## Properties
+
+<ParamField path="label" type="string">
+  Label text displayed above the textarea
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text shown when textarea is empty
+</ParamField>
+
+<ParamField path="value" type="string">
+  The current value of the textarea
+</ParamField>
+
+<ParamField path="rows" type="number" default="3">
+  Number of visible text lines
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the textarea
+</ParamField>
+
+<ParamField path="readonly" type="boolean" default="false">
+  Makes the textarea read-only
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Marks the field as required
+</ParamField>
+
+<ParamField path="error" type="boolean | string" default="false">
+  Shows error state. Pass a string to display error message
+</ParamField>
+
+<ParamField path="helperText" type="string">
+  Helper text displayed below the textarea
+</ParamField>
+
+<ParamField path="maxLength" type="number">
+  Maximum number of characters allowed
+</ParamField>
+
+<ParamField path="showCharCount" type="boolean" default="false">
+  Shows character count indicator
+</ParamField>
+
+<ParamField path="autoResize" type="boolean" default="false">
+  Automatically adjusts height based on content
+</ParamField>
+
+<ParamField path="minHeight" type="string">
+  Minimum height when autoResize is enabled (e.g., '100px')
+</ParamField>
+
+<ParamField path="maxHeight" type="string">
+  Maximum height when autoResize is enabled (e.g., '300px')
+</ParamField>
+
+## Events
+
+<ParamField path="valueChange" type="EventEmitter<string>">
+  Emitted when the textarea value changes
+</ParamField>
+
+<ParamField path="blur" type="EventEmitter<FocusEvent>">
+  Emitted when the textarea loses focus
+</ParamField>
+
+<ParamField path="focus" type="EventEmitter<FocusEvent>">
+  Emitted when the textarea receives focus
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="With character count">
+    ```html
+    <flx-textarea
+      label="Bio"
+      placeholder="Tell us about yourself..."
+      [maxLength]="500"
+      [showCharCount]="true"
+      [(ngModel)]="bio">
+    </flx-textarea>
+    ```
+  </Tab>
+
+  <Tab title="Auto-resize">
+    ```html
+    <flx-textarea
+      label="Comments"
+      placeholder="Enter your comments..."
+      [autoResize]="true"
+      minHeight="60px"
+      maxHeight="200px"
+      [(ngModel)]="comments">
+    </flx-textarea>
+    ```
+
+    <Note>
+      Auto-resize automatically adjusts the textarea height as you type, making it grow with content up to the `maxHeight`.
+    </Note>
+  </Tab>
+
+  <Tab title="With validation">
+    ```html
+    <flx-textarea
+      label="Feedback"
+      [required]="true"
+      [error]="feedbackError"
+      helperText="Please provide at least 20 characters"
+      [maxLength]="1000"
+      [showCharCount]="true"
+      [(ngModel)]="feedback"
+      (blur)="validateFeedback()">
+    </flx-textarea>
+    ```
+
+    ```typescript
+    export class FeedbackComponent {
+      feedback = '';
+      feedbackError = false;
+
+      validateFeedback() {
+        this.feedbackError = this.feedback.length < 20;
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Reactive forms">
+    ```html
+    <form [formGroup]="feedbackForm">
+      <flx-textarea
+        label="Message"
+        formControlName="message"
+        [error]="messageControl.invalid && messageControl.touched"
+        [maxLength]="2000"
+        [showCharCount]="true"
+        [autoResize]="true"
+        helperText="Describe your issue in detail">
+      </flx-textarea>
+    </form>
+    ```
+
+    ```typescript
+    import { FormBuilder, Validators } from '@angular/forms';
+
+    export class FeedbackFormComponent {
+      feedbackForm = this.fb.group({
+        message: ['', [Validators.required, Validators.minLength(20)]]
+      });
+
+      get messageControl() { return this.feedbackForm.get('message')!; }
+
+      constructor(private fb: FormBuilder) {}
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Styling
+
+Customize the Textarea component using CSS custom properties:
+
+```css
+flx-textarea {
+  --flx-textarea-min-height: 80px;
+  --flx-textarea-padding: 8px 12px;
+  --flx-textarea-border-radius: 4px;
+  --flx-textarea-border-color: #d1d5db;
+  --flx-textarea-focus-border-color: #3b82f6;
+  --flx-textarea-error-border-color: #ef4444;
+  --flx-textarea-background: #ffffff;
+  --flx-textarea-text-color: #111827;
+  --flx-textarea-placeholder-color: #9ca3af;
+}
+```
+
+## Accessibility
+
+<Note>
+  The Textarea component automatically handles:
+  - Proper label association with `for` and `id` attributes
+  - `aria-required` for required fields
+  - `aria-invalid` for fields with errors
+  - `aria-describedby` for helper text and error messages
+  - Character count announcements for screen readers
+</Note>
+
+## Best practices
+
+- Use `autoResize` for better user experience with variable content lengths
+- Always set `maxLength` to prevent excessive input
+- Enable `showCharCount` when using `maxLength` to provide visual feedback
+- Provide clear helper text explaining the expected input format
+- Use appropriate `rows` value based on expected content length
+- Consider `minHeight` and `maxHeight` to prevent layout shifts
+
+<Tip>
+  For long-form content entry, enable both `autoResize` and `showCharCount` to help users track their progress against any character limits.
+</Tip>
+
+## Related components
+
+- [Input](/angular/form-controls/input) - Single-line text input
+- [Select](/angular/form-controls/select) - Dropdown selection

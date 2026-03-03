@@ -1,0 +1,178 @@
+---
+title: Migration overview
+description: Understand FlowX.AI UI Toolkits versioning strategy and how to migrate between versions
+---
+
+## Version strategy
+
+FlowX.AI UI Toolkits follow a semantic versioning approach with a unique release numbering system that maps to the FlowX.AI platform versions.
+
+### Version mapping
+
+The UI Toolkits use a two-tier versioning system:
+
+- **Release version**: The public-facing version number (e.g., 4.7.11, 5.0.0)
+- **Internal version**: The internal build version that aligns with the FlowX.AI platform (e.g., v5.103.6, v9.69.0)
+
+Both Angular and React UI Toolkits are released in sync with identical version numbers and feature parity.
+
+### Version 4.x series
+
+The 4.x series (4.7.0 through 4.7.11) represents the stable, production-ready toolkit with:
+
+- Internal versions ranging from v5.80.6 to v5.103.6
+- Full backwards compatibility within the 4.7.x range
+- Active maintenance and security patches
+- Dependency on `react-hook-form` for form management (React)
+- Dependency on `@radix-ui` primitives for accessible components (React)
+
+### Version 5.x series
+
+The 5.x series (5.0.0 and above) introduces significant architectural improvements:
+
+- Internal versions starting from v9.69.0
+- Major dependency updates and modernization
+- Breaking changes in component APIs
+- Enhanced accessibility with `@base-ui-components/react`
+- Improved multi-select capabilities
+- New components and features
+
+## Support policy
+
+<Warning>
+Version 4.7.x will receive security updates and critical bug fixes until **December 31, 2026**. After this date, only version 5.x and later will be supported.
+</Warning>
+
+### Current support status
+
+| Version | Status | Support Until | Recommended For |
+|---------|--------|---------------|------------------|
+| 4.7.x | Maintenance | Dec 31, 2026 | Existing production applications |
+| 5.0.x - 5.1.x | Active | Ongoing | Migration projects |
+| 5.2.x+ | Active | Ongoing | New projects |
+
+<Note>
+Version 5.5.0 is the latest stable release and is recommended for all new projects.
+</Note>
+
+## Choosing a version
+
+### Stay on 4.7.x if:
+
+- You have a stable production application with no immediate need for new features
+- You want to minimize migration effort in the short term
+- Your application depends on the current form API structure
+- You plan to migrate before the end-of-support date
+
+### Migrate to 5.x if:
+
+- You're starting a new project
+- You need the latest features and improvements
+- You want access to the new Chip component
+- You need enhanced multi-select functionality
+- You want to leverage modern dependency updates
+- You're planning for long-term maintenance
+
+## Version compatibility
+
+### Platform compatibility
+
+<Accordion title="4.7.x platform requirements">
+- **FlowX.AI Platform**: v5.80.6 - v5.103.6
+- **React**: ~18.x
+- **React DOM**: ~18.x
+- **Angular**: 15.x - 17.x (Angular UI Toolkit only)
+- **Node.js**: 16.x or higher
+- **TypeScript**: 4.9.x or higher
+</Accordion>
+
+<Accordion title="5.x platform requirements">
+- **FlowX.AI Platform**: v9.69.0 or higher
+- **React**: ~18.x
+- **React DOM**: ~18.x
+- **Angular**: 15.x - 18.x (Angular UI Toolkit only)
+- **Node.js**: 18.x or higher
+- **TypeScript**: 5.0.x or higher
+</Accordion>
+
+### Peer dependencies
+
+#### React UI Toolkit 4.7.x
+
+```json
+"peerDependencies": {
+  "react": "~18",
+  "react-dom": "~18",
+  "air-datepicker": "~3",
+  "ag-grid-react": "~32"
+}
+```
+
+#### React UI Toolkit 5.x
+
+```json
+"peerDependencies": {
+  "react": "~18",
+  "react-dom": "~18"
+}
+```
+
+<Note>
+Version 5.x bundles `air-datepicker` and `ag-grid-react` as direct dependencies, simplifying your dependency management.
+</Note>
+
+## Migration paths
+
+### Recommended migration sequence
+
+<Steps>
+  <Step title="Audit your current implementation">
+    Review which UI Toolkit components your application uses and identify any custom implementations or workarounds.
+  </Step>
+  
+  <Step title="Review breaking changes">
+    Consult the [breaking changes reference](/migration/breaking-changes) to understand what will change in your application.
+  </Step>
+  
+  <Step title="Plan your migration">
+    Decide whether to migrate all at once or incrementally. For large applications, consider a phased approach.
+  </Step>
+  
+  <Step title="Follow the migration guide">
+    Use the [v4 to v5 migration guide](/migration/v4-to-v5) for step-by-step instructions and code examples.
+  </Step>
+  
+  <Step title="Test thoroughly">
+    Ensure all components work as expected, paying special attention to forms, selects, and data-heavy components.
+  </Step>
+</Steps>
+
+## Feature comparison
+
+| Feature | 4.7.x | 5.x | Notes |
+|---------|-------|-----|-------|
+| Basic components | ✅ | ✅ | Button, Card, Message, etc. |
+| Form controls | ✅ | ✅ | API changes in 5.x |
+| Select component | ✅ | ✅ | Enhanced in 5.x with render props |
+| Multi-select | ⚠️ Limited | ✅ Enhanced | Full customization in 5.x |
+| Chip component | ❌ | ✅ | New in 5.x |
+| Accordion | ✅ | ✅ | No changes |
+| Stepper | ✅ | ✅ | No changes |
+| Table | ✅ | ✅ | No changes |
+| Modal | ✅ | ✅ | No changes |
+| Toast | ✅ | ✅ | No changes |
+| Document Viewer | ✅ | ✅ | No changes |
+| File Upload | ✅ | ✅ | No changes |
+| Icon system | ✅ | ✅ | Structure change in 5.x |
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="v4 to v5 migration guide" icon="arrow-right" href="/migration/v4-to-v5">
+    Step-by-step guide to migrate from version 4.7.x to 5.x
+  </Card>
+  
+  <Card title="Breaking changes reference" icon="triangle-exclamation" href="/migration/breaking-changes">
+    Complete list of breaking changes across versions
+  </Card>
+</CardGroup>

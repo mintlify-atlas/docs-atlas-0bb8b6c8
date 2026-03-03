@@ -1,0 +1,256 @@
+---
+title: Input
+description: Text input component for single-line text entry with validation and customization options
+icon: text-width
+---
+
+The Input component provides a flexible text input field with support for labels, icons, validation states, and various input types.
+
+## Basic usage
+
+```html
+<flx-input
+  label="Username"
+  placeholder="Enter your username"
+  [(ngModel)]="username">
+</flx-input>
+```
+
+## Properties
+
+<ParamField path="label" type="string">
+  Label text displayed above the input field
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text shown when input is empty
+</ParamField>
+
+<ParamField path="value" type="string">
+  The current value of the input field
+</ParamField>
+
+<ParamField path="type" type="string" default="text">
+  HTML input type: `text`, `email`, `password`, `number`, `tel`, `url`
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the input field
+</ParamField>
+
+<ParamField path="readonly" type="boolean" default="false">
+  Makes the input read-only
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Marks the field as required
+</ParamField>
+
+<ParamField path="error" type="boolean | string" default="false">
+  Shows error state. Pass a string to display error message
+</ParamField>
+
+<ParamField path="helperText" type="string">
+  Helper text displayed below the input
+</ParamField>
+
+<ParamField path="prefixIcon" type="string">
+  Icon displayed at the start of the input
+</ParamField>
+
+<ParamField path="suffixIcon" type="string">
+  Icon displayed at the end of the input
+</ParamField>
+
+<ParamField path="maxLength" type="number">
+  Maximum number of characters allowed
+</ParamField>
+
+<ParamField path="autocomplete" type="string">
+  Browser autocomplete hint
+</ParamField>
+
+## Events
+
+<ParamField path="valueChange" type="EventEmitter<string>">
+  Emitted when the input value changes
+</ParamField>
+
+<ParamField path="blur" type="EventEmitter<FocusEvent>">
+  Emitted when the input loses focus
+</ParamField>
+
+<ParamField path="focus" type="EventEmitter<FocusEvent>">
+  Emitted when the input receives focus
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="With icons">
+    ```html
+    <flx-input
+      label="Email"
+      type="email"
+      prefixIcon="mail"
+      placeholder="you@example.com"
+      [(ngModel)]="email">
+    </flx-input>
+
+    <flx-input
+      label="Search"
+      prefixIcon="search"
+      suffixIcon="x"
+      placeholder="Search..."
+      [(ngModel)]="searchQuery">
+    </flx-input>
+    ```
+  </Tab>
+
+  <Tab title="With validation">
+    ```html
+    <flx-input
+      label="Username"
+      [required]="true"
+      [error]="usernameError"
+      helperText="Must be 3-20 characters"
+      [(ngModel)]="username"
+      (blur)="validateUsername()">
+    </flx-input>
+    ```
+
+    ```typescript
+    export class MyComponent {
+      username = '';
+      usernameError = false;
+
+      validateUsername() {
+        this.usernameError = this.username.length < 3 || this.username.length > 20;
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Reactive forms">
+    ```html
+    <form [formGroup]="loginForm">
+      <flx-input
+        label="Email"
+        type="email"
+        formControlName="email"
+        [error]="emailControl.invalid && emailControl.touched"
+        helperText="Enter a valid email address">
+      </flx-input>
+
+      <flx-input
+        label="Password"
+        type="password"
+        formControlName="password"
+        [error]="passwordControl.invalid && passwordControl.touched">
+      </flx-input>
+    </form>
+    ```
+
+    ```typescript
+    import { FormBuilder, Validators } from '@angular/forms';
+
+    export class LoginComponent {
+      loginForm = this.fb.group({
+        email: ['', [Validators.required, Validators.email]],
+        password: ['', [Validators.required, Validators.minLength(8)]]
+      });
+
+      get emailControl() { return this.loginForm.get('email')!; }
+      get passwordControl() { return this.loginForm.get('password')!; }
+
+      constructor(private fb: FormBuilder) {}
+    }
+    ```
+  </Tab>
+
+  <Tab title="Input types">
+    ```html
+    <!-- Text input -->
+    <flx-input
+      label="Full name"
+      type="text"
+      [(ngModel)]="fullName">
+    </flx-input>
+
+    <!-- Email input -->
+    <flx-input
+      label="Email address"
+      type="email"
+      [(ngModel)]="email">
+    </flx-input>
+
+    <!-- Password input -->
+    <flx-input
+      label="Password"
+      type="password"
+      [(ngModel)]="password">
+    </flx-input>
+
+    <!-- Number input -->
+    <flx-input
+      label="Age"
+      type="number"
+      [(ngModel)]="age">
+    </flx-input>
+
+    <!-- Phone input -->
+    <flx-input
+      label="Phone number"
+      type="tel"
+      [(ngModel)]="phone">
+    </flx-input>
+    ```
+  </Tab>
+</Tabs>
+
+## Styling
+
+Customize the Input component using CSS custom properties:
+
+```css
+flx-input {
+  --flx-input-height: 40px;
+  --flx-input-padding: 0 12px;
+  --flx-input-border-radius: 4px;
+  --flx-input-border-color: #d1d5db;
+  --flx-input-focus-border-color: #3b82f6;
+  --flx-input-error-border-color: #ef4444;
+  --flx-input-background: #ffffff;
+  --flx-input-text-color: #111827;
+  --flx-input-placeholder-color: #9ca3af;
+}
+```
+
+## Accessibility
+
+<Note>
+  The Input component automatically handles:
+  - Proper label association with `for` and `id` attributes
+  - `aria-required` for required fields
+  - `aria-invalid` for fields with errors
+  - `aria-describedby` for helper text and error messages
+</Note>
+
+<Tip>
+  Always provide a descriptive `label` for screen reader users. If you need a visually hidden label, use CSS to hide it while keeping it accessible.
+</Tip>
+
+## Best practices
+
+- Use appropriate input types for better mobile keyboard support
+- Provide clear validation feedback with error messages
+- Use helper text to guide users on input requirements
+- Consider using `autocomplete` attributes for common fields
+- Set reasonable `maxLength` limits for text inputs
+- Use prefix/suffix icons to provide visual context
+
+## Related components
+
+- [Textarea](/angular/form-controls/textarea) - Multi-line text input
+- [Select](/angular/form-controls/select) - Dropdown selection
+- [Datepicker](/angular/form-controls/datepicker) - Date input

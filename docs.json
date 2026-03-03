@@ -1,122 +1,148 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "FlowX.AI UI Toolkits",
+  "theme": "palm",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#FDB913",
+    "light": "#FFE082",
+    "dark": "#F57C00"
   },
-  "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/flowx-ai/storybooks"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/flowx-ai/storybooks"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Overview",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Introduction",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "getting-started",
+              "versions"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Guides",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
-            ]
-          },
-          {
-            "group": "Writing content",
-            "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
-            ]
-          },
-          {
-            "group": "AI tools",
-            "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "guides/installation",
+              "guides/usage",
+              "guides/theming",
+              "guides/best-practices"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Angular Toolkit",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Getting Started",
             "pages": [
-              "api-reference/introduction"
+              "angular/overview",
+              "angular/installation"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Components",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "angular/button",
+              "angular/chat",
+              "angular/icon",
+              "angular/message"
+            ]
+          },
+          {
+            "group": "Containers",
+            "pages": [
+              "angular/accordion",
+              "angular/card",
+              "angular/modal",
+              "angular/tab-bar"
+            ]
+          },
+          {
+            "group": "Form Controls",
+            "pages": [
+              "angular/form-controls/input",
+              "angular/form-controls/textarea",
+              "angular/form-controls/checkbox",
+              "angular/form-controls/radio",
+              "angular/form-controls/segmented-button",
+              "angular/form-controls/select",
+              "angular/form-controls/multiselect",
+              "angular/form-controls/datepicker",
+              "angular/form-controls/slider",
+              "angular/form-controls/switch"
+            ]
+          },
+          {
+            "group": "Navigation",
+            "pages": [
+              "angular/breadcrumbs",
+              "angular/stepper"
+            ]
+          },
+          {
+            "group": "Other Components",
+            "pages": [
+              "angular/document-preview",
+              "angular/file-upload",
+              "angular/nested-select",
+              "angular/spinner",
+              "angular/toast",
+              "angular/tooltip"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "React Toolkit",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "react/overview",
+              "react/installation"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "react/accordion",
+              "react/button",
+              "react/card",
+              "react/chat",
+              "react/choices",
+              "react/icon",
+              "react/message",
+              "react/text-entry"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Migration",
+        "groups": [
+          {
+            "group": "Version Migration",
+            "pages": [
+              "migration/overview",
+              "migration/v4-to-v5",
+              "migration/breaking-changes"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

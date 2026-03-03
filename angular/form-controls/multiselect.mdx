@@ -1,0 +1,295 @@
+---
+title: MultiSelect
+description: Multi-select dropdown component for choosing multiple options from a list
+icon: list-check
+---
+
+The MultiSelect component allows users to select multiple options from a dropdown list with support for search, chips display, and select all functionality.
+
+## Basic usage
+
+```html
+<flx-multiselect
+  label="Tags"
+  placeholder="Select tags"
+  [(ngModel)]="selectedTags"
+  [options]="tags">
+</flx-multiselect>
+```
+
+## Properties
+
+<ParamField path="label" type="string">
+  Label text displayed above the multiselect
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text when no options are selected
+</ParamField>
+
+<ParamField path="value" type="any[]">
+  Array of currently selected values
+</ParamField>
+
+<ParamField path="options" type="SelectOption[]" required>
+  Array of options to display
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the multiselect
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Marks the field as required
+</ParamField>
+
+<ParamField path="error" type="boolean | string" default="false">
+  Shows error state
+</ParamField>
+
+<ParamField path="searchable" type="boolean" default="true">
+  Enables search/filter functionality
+</ParamField>
+
+<ParamField path="selectAll" type="boolean" default="true">
+  Shows "Select All" option
+</ParamField>
+
+<ParamField path="maxSelections" type="number">
+  Maximum number of options that can be selected
+</ParamField>
+
+<ParamField path="displayMode" type="'chips' | 'count' | 'text'" default="chips">
+  How selected values are displayed
+</ParamField>
+
+## Events
+
+<ParamField path="valueChange" type="EventEmitter<any[]>">
+  Emitted when selected values change
+</ParamField>
+
+<ParamField path="search" type="EventEmitter<string>">
+  Emitted when user types in search box
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="Basic multiselect">
+    ```html
+    <flx-multiselect
+      label="Skills"
+      placeholder="Select your skills"
+      [(ngModel)]="selectedSkills"
+      [options]="skills">
+    </flx-multiselect>
+    ```
+
+    ```typescript
+    export class SkillsSelect {
+      selectedSkills = ['js', 'angular'];
+      skills = [
+        { value: 'js', label: 'JavaScript' },
+        { value: 'ts', label: 'TypeScript' },
+        { value: 'angular', label: 'Angular' },
+        { value: 'react', label: 'React' },
+        { value: 'vue', label: 'Vue' }
+      ];
+    }
+    ```
+  </Tab>
+
+  <Tab title="With max selections">
+    ```html
+    <flx-multiselect
+      label="Top 3 priorities"
+      placeholder="Select up to 3 priorities"
+      [(ngModel)]="priorities"
+      [options]="priorityOptions"
+      [maxSelections]="3">
+    </flx-multiselect>
+    ```
+
+    <Note>
+      When `maxSelections` is reached, remaining options become disabled.
+    </Note>
+  </Tab>
+
+  <Tab title="Display modes">
+    ```html
+    <!-- Chips mode (default) -->
+    <flx-multiselect
+      label="Tags"
+      [(ngModel)]="tags"
+      [options]="tagOptions"
+      displayMode="chips">
+    </flx-multiselect>
+
+    <!-- Count mode -->
+    <flx-multiselect
+      label="Categories"
+      [(ngModel)]="categories"
+      [options]="categoryOptions"
+      displayMode="count">
+    </flx-multiselect>
+
+    <!-- Text mode -->
+    <flx-multiselect
+      label="Locations"
+      [(ngModel)]="locations"
+      [options]="locationOptions"
+      displayMode="text">
+    </flx-multiselect>
+    ```
+
+    <Tip>
+      Use `chips` for few selections, `count` for many selections, and `text` for compact display.
+    </Tip>
+  </Tab>
+
+  <Tab title="With select all">
+    ```html
+    <flx-multiselect
+      label="Permissions"
+      placeholder="Select permissions"
+      [(ngModel)]="permissions"
+      [options]="permissionOptions"
+      [selectAll]="true">
+    </flx-multiselect>
+    ```
+
+    ```typescript
+    export class PermissionsForm {
+      permissions: string[] = [];
+      permissionOptions = [
+        { value: 'read', label: 'Read' },
+        { value: 'write', label: 'Write' },
+        { value: 'delete', label: 'Delete' },
+        { value: 'admin', label: 'Admin' }
+      ];
+    }
+    ```
+  </Tab>
+
+  <Tab title="Reactive forms">
+    ```html
+    <form [formGroup]="filterForm">
+      <flx-multiselect
+        label="Filters"
+        formControlName="categories"
+        [options]="categoryOptions"
+        [error]="categoriesControl.invalid && categoriesControl.touched">
+      </flx-multiselect>
+    </form>
+    ```
+
+    ```typescript
+    import { FormBuilder, Validators } from '@angular/forms';
+
+    export class FilterForm {
+      filterForm = this.fb.group({
+        categories: [[], [Validators.required, Validators.minLength(1)]]
+      });
+
+      categoryOptions = [
+        { value: 'tech', label: 'Technology' },
+        { value: 'business', label: 'Business' },
+        { value: 'design', label: 'Design' },
+        { value: 'marketing', label: 'Marketing' }
+      ];
+
+      get categoriesControl() { return this.filterForm.get('categories')!; }
+
+      constructor(private fb: FormBuilder) {}
+    }
+    ```
+  </Tab>
+
+  <Tab title="Async options">
+    ```html
+    <flx-multiselect
+      label="Team members"
+      placeholder="Search and select members"
+      [(ngModel)]="selectedMembers"
+      [options]="members"
+      [loading]="isLoading"
+      [searchable]="true"
+      (search)="searchMembers($event)">
+    </flx-multiselect>
+    ```
+
+    ```typescript
+    import { Subject } from 'rxjs';
+    import { debounceTime } from 'rxjs/operators';
+
+    export class TeamSelect implements OnInit {
+      selectedMembers: string[] = [];
+      members: SelectOption[] = [];
+      isLoading = false;
+      private searchSubject = new Subject<string>();
+
+      ngOnInit() {
+        this.searchSubject.pipe(debounceTime(300)).subscribe(query => {
+          this.loadMembers(query);
+        });
+        this.loadMembers('');
+      }
+
+      searchMembers(query: string) {
+        this.searchSubject.next(query);
+      }
+
+      async loadMembers(query: string) {
+        this.isLoading = true;
+        const results = await this.teamService.searchMembers(query);
+        this.members = results.map(m => ({
+          value: m.id,
+          label: m.name
+        }));
+        this.isLoading = false;
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Styling
+
+```css
+flx-multiselect {
+  --flx-multiselect-min-height: 40px;
+  --flx-multiselect-border-radius: 4px;
+  --flx-multiselect-border-color: #d1d5db;
+  --flx-multiselect-focus-border-color: #3b82f6;
+  --flx-multiselect-chip-background: #dbeafe;
+  --flx-multiselect-chip-color: #1e40af;
+  --flx-multiselect-chip-remove-hover: #ef4444;
+  --flx-multiselect-dropdown-max-height: 300px;
+}
+```
+
+## Accessibility
+
+<Note>
+  The MultiSelect component provides full accessibility support:
+  - Keyboard navigation (Arrow keys, Enter, Space, Escape)
+  - `role="combobox"` with `aria-multiselectable="true"`
+  - Chip removal with keyboard (Backspace)
+  - Screen reader announcements for selections
+  - Focus management
+</Note>
+
+## Best practices
+
+- Use clear, descriptive option labels
+- Enable search for lists with more than 10 options
+- Set `maxSelections` when there's a practical limit
+- Use appropriate `displayMode` based on typical selection count
+- Provide helper text to explain selection limits
+- Consider grouping options by category for large lists
+
+## Related components
+
+- [Select](/angular/form-controls/select) - Single option selection
+- [Checkbox](/angular/form-controls/checkbox) - Alternative for few options

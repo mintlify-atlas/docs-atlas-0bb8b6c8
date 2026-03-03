@@ -1,0 +1,357 @@
+---
+title: Toast
+description: Notification toast component for displaying temporary messages and alerts
+icon: message-square
+---
+
+The Toast component displays brief, auto-dismissing notification messages to provide feedback about operations or system events.
+
+## Basic usage
+
+```typescript
+import { ToastService } from '@flowx/angular-ui-toolkit';
+
+export class MyComponent {
+  constructor(private toast: ToastService) {}
+
+  showToast() {
+    this.toast.show('Operation successful!');
+  }
+}
+```
+
+## Toast service methods
+
+<ParamField path="show" type="(message: string, options?: ToastOptions) => void">
+  Shows a default toast notification
+</ParamField>
+
+<ParamField path="success" type="(message: string, options?: ToastOptions) => void">
+  Shows a success toast with checkmark icon
+</ParamField>
+
+<ParamField path="error" type="(message: string, options?: ToastOptions) => void">
+  Shows an error toast with error icon
+</ParamField>
+
+<ParamField path="warning" type="(message: string, options?: ToastOptions) => void">
+  Shows a warning toast with warning icon
+</ParamField>
+
+<ParamField path="info" type="(message: string, options?: ToastOptions) => void">
+  Shows an info toast with info icon
+</ParamField>
+
+## Toast options
+
+```typescript
+interface ToastOptions {
+  duration?: number;          // Auto-dismiss duration (ms), default: 3000
+  position?: 'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center';
+  dismissible?: boolean;      // Show close button, default: true
+  icon?: string;              // Custom icon
+  action?: ToastAction;       // Action button
+}
+
+interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+```
+
+## Examples
+
+<Tabs>
+  <Tab title="Basic toasts">
+    ```typescript
+    export class ToastExamples {
+      constructor(private toast: ToastService) {}
+
+      showDefault() {
+        this.toast.show('This is a notification');
+      }
+
+      showSuccess() {
+        this.toast.success('Changes saved successfully!');
+      }
+
+      showError() {
+        this.toast.error('Failed to save changes');
+      }
+
+      showWarning() {
+        this.toast.warning('Your session will expire soon');
+      }
+
+      showInfo() {
+        this.toast.info('New version available');
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Custom duration">
+    ```typescript
+    export class CustomDuration {
+      constructor(private toast: ToastService) {}
+
+      showShortToast() {
+        this.toast.show('Quick message', {
+          duration: 1000 // 1 second
+        });
+      }
+
+      showLongToast() {
+        this.toast.show('Important message', {
+          duration: 10000 // 10 seconds
+        });
+      }
+
+      showPersistentToast() {
+        this.toast.show('Manual dismiss required', {
+          duration: 0 // Won't auto-dismiss
+        });
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Positions">
+    ```typescript
+    export class ToastPositions {
+      constructor(private toast: ToastService) {}
+
+      showTopRight() {
+        this.toast.success('Top right position', {
+          position: 'top-right'
+        });
+      }
+
+      showTopCenter() {
+        this.toast.info('Top center position', {
+          position: 'top-center'
+        });
+      }
+
+      showBottomLeft() {
+        this.toast.warning('Bottom left position', {
+          position: 'bottom-left'
+        });
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="With actions">
+    ```typescript
+    export class ToastWithActions {
+      constructor(
+        private toast: ToastService,
+        private router: Router
+      ) {}
+
+      showWithAction() {
+        this.toast.info('You have a new message', {
+          action: {
+            label: 'View',
+            onClick: () => this.router.navigate(['/messages'])
+          }
+        });
+      }
+
+      showUndoAction() {
+        const item = { id: 1, name: 'Item' };
+        
+        this.toast.warning(`${item.name} deleted`, {
+          duration: 5000,
+          action: {
+            label: 'Undo',
+            onClick: () => this.undoDelete(item)
+          }
+        });
+        
+        this.deleteItem(item);
+      }
+
+      deleteItem(item: any) {
+        // Delete logic
+      }
+
+      undoDelete(item: any) {
+        // Restore logic
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Form submission">
+    ```typescript
+    export class FormSubmission {
+      constructor(private toast: ToastService) {}
+
+      async onSubmit(formData: any) {
+        try {
+          await this.api.submitForm(formData);
+          this.toast.success('Form submitted successfully!');
+        } catch (error) {
+          this.toast.error('Failed to submit form. Please try again.');
+        }
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="File upload">
+    ```typescript
+    export class FileUploadToasts {
+      constructor(private toast: ToastService) {}
+
+      async uploadFiles(files: File[]) {
+        for (const file of files) {
+          try {
+            await this.uploadFile(file);
+            this.toast.success(`${file.name} uploaded successfully`);
+          } catch (error) {
+            this.toast.error(`Failed to upload ${file.name}`, {
+              duration: 5000,
+              action: {
+                label: 'Retry',
+                onClick: () => this.uploadFile(file)
+              }
+            });
+          }
+        }
+      }
+
+      async uploadFile(file: File) {
+        // Upload implementation
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Network status">
+    ```typescript
+    export class NetworkToasts implements OnInit {
+      constructor(private toast: ToastService) {}
+
+      ngOnInit() {
+        window.addEventListener('online', () => {
+          this.toast.success('Connection restored');
+        });
+
+        window.addEventListener('offline', () => {
+          this.toast.warning('No internet connection', {
+            duration: 0,
+            dismissible: false
+          });
+        });
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Setup
+
+Add the ToastContainer component to your app root:
+
+```typescript
+// app.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <router-outlet></router-outlet>
+    <flx-toast-container></flx-toast-container>
+  `
+})
+export class AppComponent {}
+```
+
+## Styling
+
+```css
+flx-toast {
+  --flx-toast-min-width: 300px;
+  --flx-toast-max-width: 500px;
+  --flx-toast-padding: 16px;
+  --flx-toast-border-radius: 8px;
+  --flx-toast-background: #ffffff;
+  --flx-toast-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --flx-toast-success-color: #10b981;
+  --flx-toast-error-color: #ef4444;
+  --flx-toast-warning-color: #f59e0b;
+  --flx-toast-info-color: #3b82f6;
+  --flx-toast-animation-duration: 300ms;
+}
+```
+
+## Toast positions
+
+Visualization of toast positions:
+
+```
+┌─────────────────────────────────┐
+│ top-left   top-center  top-right│
+│                                  │
+│                                  │
+│          Page Content            │
+│                                  │
+│                                  │
+│bottom-left bottom-center bottom-│
+│                          right   │
+└─────────────────────────────────┘
+```
+
+## Accessibility
+
+<Note>
+  The Toast component ensures accessibility:
+  - `role="status"` for notifications
+  - `role="alert"` for error toasts
+  - `aria-live="polite"` for standard toasts
+  - `aria-live="assertive"` for error toasts
+  - Screen reader announcements
+  - Keyboard accessible close button (Escape key)
+  - Focus management for action buttons
+</Note>
+
+## Best practices
+
+- Use success toasts for completed actions
+- Use error toasts for failed operations
+- Use warning toasts for important notices
+- Use info toasts for neutral notifications
+- Keep messages concise (one sentence)
+- Set appropriate durations (3-5 seconds typical)
+- Provide actions for recoverable errors
+- Don't show multiple toasts for the same event
+- Stack toasts vertically for multiple notifications
+- Use consistent positioning throughout your app
+
+<Tip>
+  For critical errors that require user action, consider using a [Modal](/angular/modal) instead of a toast.
+</Tip>
+
+<Warning>
+  Avoid using toasts for critical information that users must read. Toasts auto-dismiss and can be missed.
+</Warning>
+
+## Common use cases
+
+- Form submission confirmation
+- File upload/download status
+- Save/delete confirmation
+- Error notifications
+- Network status changes
+- Copy to clipboard confirmation
+- Background task completion
+- Session warnings
+- New content availability
+
+## Related components
+
+- [Message](/angular/message) - For persistent messages in content
+- [Modal](/angular/modal) - For critical notifications requiring action

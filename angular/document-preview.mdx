@@ -1,0 +1,250 @@
+---
+title: Document preview
+description: Component for previewing documents including PDFs, images, and other file types
+icon: file-text
+---
+
+The Document Preview component provides an embedded viewer for various document formats with navigation, zoom, and download capabilities.
+
+## Basic usage
+
+```html
+<flx-document-preview
+  [src]="documentUrl"
+  [type]="documentType">
+</flx-document-preview>
+```
+
+## Properties
+
+<ParamField path="src" type="string" required>
+  URL or data URI of the document to preview
+</ParamField>
+
+<ParamField path="type" type="'pdf' | 'image' | 'text' | 'auto'" default="auto">
+  Type of document. Set to 'auto' to detect from file extension
+</ParamField>
+
+<ParamField path="height" type="string" default="600px">
+  Height of the preview container
+</ParamField>
+
+<ParamField path="showToolbar" type="boolean" default="true">
+  Shows toolbar with controls
+</ParamField>
+
+<ParamField path="showDownload" type="boolean" default="true">
+  Shows download button in toolbar
+</ParamField>
+
+<ParamField path="showPrint" type="boolean" default="true">
+  Shows print button in toolbar
+</ParamField>
+
+<ParamField path="showZoom" type="boolean" default="true">
+  Shows zoom controls
+</ParamField>
+
+<ParamField path="showNavigation" type="boolean" default="true">
+  Shows page navigation for multi-page documents
+</ParamField>
+
+<ParamField path="initialZoom" type="number" default="1">
+  Initial zoom level (1 = 100%)
+</ParamField>
+
+<ParamField path="fileName" type="string">
+  Name of the file for download
+</ParamField>
+
+## Events
+
+<ParamField path="load" type="EventEmitter<void>">
+  Emitted when document finishes loading
+</ParamField>
+
+<ParamField path="error" type="EventEmitter<Error>">
+  Emitted when document fails to load
+</ParamField>
+
+<ParamField path="pageChange" type="EventEmitter<number>">
+  Emitted when current page changes
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="PDF preview">
+    ```html
+    <flx-document-preview
+      [src]="pdfUrl"
+      type="pdf"
+      height="800px"
+      fileName="document.pdf">
+    </flx-document-preview>
+    ```
+
+    ```typescript
+    export class PDFViewer {
+      pdfUrl = '/assets/documents/report.pdf';
+    }
+    ```
+  </Tab>
+
+  <Tab title="Image preview">
+    ```html
+    <flx-document-preview
+      [src]="imageUrl"
+      type="image"
+      [showNavigation]="false">
+    </flx-document-preview>
+    ```
+
+    ```typescript
+    export class ImageViewer {
+      imageUrl = '/assets/images/diagram.png';
+    }
+    ```
+  </Tab>
+
+  <Tab title="Dynamic document">
+    ```html
+    <flx-select
+      label="Select document"
+      [(ngModel)]="selectedDoc"
+      [options]="documents">
+    </flx-select>
+
+    <flx-document-preview
+      *ngIf="selectedDoc"
+      [src]="selectedDoc.url"
+      [type]="selectedDoc.type"
+      [fileName]="selectedDoc.name"
+      (load)="onDocumentLoad()"
+      (error)="onDocumentError($event)">
+    </flx-document-preview>
+    ```
+
+    ```typescript
+    export class DocumentLibrary {
+      selectedDoc: any;
+      documents = [
+        { value: '1', label: 'Annual Report', url: '/docs/annual-report.pdf', type: 'pdf', name: 'annual-report.pdf' },
+        { value: '2', label: 'Org Chart', url: '/docs/org-chart.png', type: 'image', name: 'org-chart.png' },
+        { value: '3', label: 'Meeting Notes', url: '/docs/notes.txt', type: 'text', name: 'notes.txt' }
+      ];
+
+      onDocumentLoad() {
+        console.log('Document loaded successfully');
+      }
+
+      onDocumentError(error: Error) {
+        console.error('Failed to load document:', error);
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Minimal toolbar">
+    ```html
+    <flx-document-preview
+      [src]="documentUrl"
+      [showDownload]="false"
+      [showPrint]="false"
+      [showZoom]="false">
+    </flx-document-preview>
+    ```
+  </Tab>
+
+  <Tab title="Custom zoom">
+    ```html
+    <flx-document-preview
+      [src]="documentUrl"
+      [initialZoom]="1.5"
+      type="pdf">
+    </flx-document-preview>
+    ```
+  </Tab>
+
+  <Tab title="From API">
+    ```html
+    <flx-document-preview
+      *ngIf="documentData"
+      [src]="documentData"
+      type="pdf"
+      [fileName]="fileName">
+    </flx-document-preview>
+    ```
+
+    ```typescript
+    export class APIDocumentViewer implements OnInit {
+      documentData: string;
+      fileName = 'invoice.pdf';
+
+      constructor(private documentService: DocumentService) {}
+
+      async ngOnInit() {
+        const blob = await this.documentService.getDocument('invoice-123');
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          this.documentData = reader.result as string;
+        };
+        reader.readAsDataURL(blob);
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Supported formats
+
+<Note>
+  The Document Preview component supports:
+  - **PDF**: Full-featured PDF viewer with navigation and zoom
+  - **Images**: JPG, PNG, GIF, SVG, WebP
+  - **Text**: Plain text files (TXT, CSV, JSON, XML)
+</Note>
+
+<Warning>
+  For security reasons, the component does not support executable files or scripts. Microsoft Office formats (DOC, XLS, PPT) require server-side conversion to PDF.
+</Warning>
+
+## Styling
+
+```css
+flx-document-preview {
+  --flx-preview-background: #f3f4f6;
+  --flx-preview-toolbar-background: #ffffff;
+  --flx-preview-toolbar-height: 48px;
+  --flx-preview-border-color: #d1d5db;
+  --flx-preview-button-color: #374151;
+  --flx-preview-button-hover-background: #f3f4f6;
+}
+```
+
+## Best practices
+
+- Always provide a `fileName` for better download experience
+- Set appropriate `height` based on your layout
+- Handle load errors gracefully with fallback UI
+- Use loading indicators while documents load
+- Consider file size limits for client-side rendering
+- For sensitive documents, ensure proper authentication
+- Test with various document types and sizes
+
+<Tip>
+  For large PDF files, consider showing a loading indicator and implementing progressive loading or thumbnail previews.
+</Tip>
+
+## Accessibility
+
+- PDF content maintains document accessibility features
+- Keyboard navigation support (arrow keys, page up/down)
+- Focus management for toolbar controls
+- Screen reader compatible
+- Alternative text for images
+
+## Related components
+
+- [File Upload](/angular/file-upload) - For uploading documents
+- [Modal](/angular/modal) - For full-screen document viewing

@@ -1,0 +1,216 @@
+---
+title: Checkbox
+description: Checkbox input component for selecting multiple options from a list
+icon: check-square
+---
+
+The Checkbox component allows users to select one or more options from a set of choices with support for indeterminate state and custom labels.
+
+## Basic usage
+
+```html
+<flx-checkbox
+  label="Accept terms and conditions"
+  [(ngModel)]="accepted">
+</flx-checkbox>
+```
+
+## Properties
+
+<ParamField path="label" type="string">
+  Label text displayed next to the checkbox
+</ParamField>
+
+<ParamField path="checked" type="boolean" default="false">
+  Whether the checkbox is checked
+</ParamField>
+
+<ParamField path="indeterminate" type="boolean" default="false">
+  Whether the checkbox is in indeterminate state (partially checked)
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the checkbox
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Marks the checkbox as required
+</ParamField>
+
+<ParamField path="value" type="any">
+  Value associated with the checkbox (useful in groups)
+</ParamField>
+
+<ParamField path="error" type="boolean" default="false">
+  Shows error state
+</ParamField>
+
+## Events
+
+<ParamField path="checkedChange" type="EventEmitter<boolean>">
+  Emitted when the checked state changes
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="Single checkbox">
+    ```html
+    <flx-checkbox
+      label="Subscribe to newsletter"
+      [(ngModel)]="subscribed">
+    </flx-checkbox>
+
+    <flx-checkbox
+      label="Remember me"
+      [(ngModel)]="rememberMe">
+    </flx-checkbox>
+    ```
+  </Tab>
+
+  <Tab title="Checkbox group">
+    ```html
+    <div class="checkbox-group">
+      <h3>Select features</h3>
+      <flx-checkbox
+        label="Email notifications"
+        [(ngModel)]="features.email">
+      </flx-checkbox>
+      <flx-checkbox
+        label="SMS notifications"
+        [(ngModel)]="features.sms">
+      </flx-checkbox>
+      <flx-checkbox
+        label="Push notifications"
+        [(ngModel)]="features.push">
+      </flx-checkbox>
+    </div>
+    ```
+
+    ```typescript
+    export class NotificationSettings {
+      features = {
+        email: false,
+        sms: false,
+        push: true
+      };
+    }
+    ```
+  </Tab>
+
+  <Tab title="Indeterminate state">
+    ```html
+    <flx-checkbox
+      label="Select all"
+      [checked]="allSelected"
+      [indeterminate]="someSelected"
+      (checkedChange)="toggleAll($event)">
+    </flx-checkbox>
+
+    <div class="checkbox-list">
+      <flx-checkbox
+        *ngFor="let item of items"
+        [label]="item.name"
+        [(ngModel)]="item.selected"
+        (checkedChange)="updateSelectAll()">
+      </flx-checkbox>
+    </div>
+    ```
+
+    ```typescript
+    export class SelectableList {
+      items = [
+        { name: 'Item 1', selected: false },
+        { name: 'Item 2', selected: false },
+        { name: 'Item 3', selected: false }
+      ];
+
+      get allSelected(): boolean {
+        return this.items.every(item => item.selected);
+      }
+
+      get someSelected(): boolean {
+        const selected = this.items.filter(item => item.selected).length;
+        return selected > 0 && selected < this.items.length;
+      }
+
+      toggleAll(checked: boolean) {
+        this.items.forEach(item => item.selected = checked);
+      }
+
+      updateSelectAll() {
+        // Automatically updates based on getters
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Reactive forms">
+    ```html
+    <form [formGroup]="preferencesForm">
+      <flx-checkbox
+        label="Marketing emails"
+        formControlName="marketingEmails">
+      </flx-checkbox>
+
+      <flx-checkbox
+        label="Product updates"
+        formControlName="productUpdates">
+      </flx-checkbox>
+
+      <flx-checkbox
+        label="Terms acceptance"
+        formControlName="acceptTerms"
+        [required]="true"
+        [error]="acceptTermsControl.invalid && acceptTermsControl.touched">
+      </flx-checkbox>
+    </form>
+    ```
+
+    ```typescript
+    import { FormBuilder, Validators } from '@angular/forms';
+
+    export class PreferencesComponent {
+      preferencesForm = this.fb.group({
+        marketingEmails: [false],
+        productUpdates: [true],
+        acceptTerms: [false, Validators.requiredTrue]
+      });
+
+      get acceptTermsControl() { return this.preferencesForm.get('acceptTerms')!; }
+
+      constructor(private fb: FormBuilder) {}
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Styling
+
+```css
+flx-checkbox {
+  --flx-checkbox-size: 18px;
+  --flx-checkbox-border-radius: 3px;
+  --flx-checkbox-border-color: #d1d5db;
+  --flx-checkbox-checked-background: #3b82f6;
+  --flx-checkbox-checked-border-color: #3b82f6;
+  --flx-checkbox-checkmark-color: #ffffff;
+  --flx-checkbox-disabled-opacity: 0.5;
+  --flx-checkbox-error-border-color: #ef4444;
+}
+```
+
+## Accessibility
+
+<Note>
+  The Checkbox component provides full keyboard and screen reader support:
+  - Space key toggles the checkbox
+  - `aria-checked` reflects the current state
+  - `aria-required` for required checkboxes
+  - Proper label association
+</Note>
+
+## Related components
+
+- [Radio](/angular/form-controls/radio) - Single selection from options
+- [Switch](/angular/form-controls/switch) - Toggle switch for binary choices

@@ -1,0 +1,263 @@
+---
+title: Datepicker
+description: Date selection component with calendar interface and date range support
+icon: calendar
+---
+
+The Datepicker component provides an intuitive calendar interface for selecting dates with support for single dates, date ranges, and various constraints.
+
+## Basic usage
+
+```html
+<flx-datepicker
+  label="Birth date"
+  [(ngModel)]="birthDate">
+</flx-datepicker>
+```
+
+## Properties
+
+<ParamField path="label" type="string">
+  Label text displayed above the datepicker
+</ParamField>
+
+<ParamField path="placeholder" type="string" default="Select date">
+  Placeholder text when no date is selected
+</ParamField>
+
+<ParamField path="value" type="Date | DateRange">
+  Selected date or date range
+</ParamField>
+
+<ParamField path="mode" type="'single' | 'range'" default="single">
+  Selection mode: single date or date range
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the datepicker
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Marks the field as required
+</ParamField>
+
+<ParamField path="error" type="boolean | string" default="false">
+  Shows error state
+</ParamField>
+
+<ParamField path="minDate" type="Date">
+  Minimum selectable date
+</ParamField>
+
+<ParamField path="maxDate" type="Date">
+  Maximum selectable date
+</ParamField>
+
+<ParamField path="disabledDates" type="Date[]">
+  Array of dates that cannot be selected
+</ParamField>
+
+<ParamField path="format" type="string" default="MM/dd/yyyy">
+  Date display format
+</ParamField>
+
+<ParamField path="firstDayOfWeek" type="0-6" default="0">
+  First day of week (0 = Sunday, 1 = Monday, etc.)
+</ParamField>
+
+<ParamField path="showClearButton" type="boolean" default="true">
+  Shows button to clear selection
+</ParamField>
+
+## Events
+
+<ParamField path="valueChange" type="EventEmitter<Date | DateRange>">
+  Emitted when the selected date changes
+</ParamField>
+
+<ParamField path="calendarOpen" type="EventEmitter<void>">
+  Emitted when calendar opens
+</ParamField>
+
+<ParamField path="calendarClose" type="EventEmitter<void>">
+  Emitted when calendar closes
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="Single date">
+    ```html
+    <flx-datepicker
+      label="Appointment date"
+      placeholder="Select a date"
+      [(ngModel)]="appointmentDate">
+    </flx-datepicker>
+    ```
+
+    ```typescript
+    export class AppointmentForm {
+      appointmentDate = new Date();
+    }
+    ```
+  </Tab>
+
+  <Tab title="Date range">
+    ```html
+    <flx-datepicker
+      label="Travel dates"
+      mode="range"
+      placeholder="Select start and end dates"
+      [(ngModel)]="travelDates">
+    </flx-datepicker>
+    ```
+
+    ```typescript
+    export class TravelBooking {
+      travelDates = {
+        start: new Date(),
+        end: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000) // 7 days later
+      };
+    }
+    ```
+  </Tab>
+
+  <Tab title="With constraints">
+    ```html
+    <flx-datepicker
+      label="Event date"
+      [(ngModel)]="eventDate"
+      [minDate]="today"
+      [maxDate]="maxEventDate"
+      [disabledDates]="holidays">
+    </flx-datepicker>
+    ```
+
+    ```typescript
+    export class EventScheduler {
+      today = new Date();
+      maxEventDate = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000); // 90 days
+      eventDate: Date;
+      holidays = [
+        new Date('2024-12-25'),
+        new Date('2024-01-01')
+      ];
+    }
+    ```
+  </Tab>
+
+  <Tab title="Custom format">
+    ```html
+    <flx-datepicker
+      label="Date"
+      [(ngModel)]="date"
+      format="yyyy-MM-dd">
+    </flx-datepicker>
+
+    <flx-datepicker
+      label="Date"
+      [(ngModel)]="date2"
+      format="dd MMMM yyyy">
+    </flx-datepicker>
+
+    <flx-datepicker
+      label="Date"
+      [(ngModel)]="date3"
+      format="MMM d, yy">
+    </flx-datepicker>
+    ```
+  </Tab>
+
+  <Tab title="Reactive forms">
+    ```html
+    <form [formGroup]="bookingForm">
+      <flx-datepicker
+        label="Check-in date"
+        formControlName="checkIn"
+        [minDate]="today"
+        [error]="checkInControl.invalid && checkInControl.touched">
+      </flx-datepicker>
+
+      <flx-datepicker
+        label="Check-out date"
+        formControlName="checkOut"
+        [minDate]="checkInControl.value"
+        [error]="checkOutControl.invalid && checkOutControl.touched">
+      </flx-datepicker>
+    </form>
+    ```
+
+    ```typescript
+    import { FormBuilder, Validators } from '@angular/forms';
+
+    export class BookingForm {
+      today = new Date();
+      bookingForm = this.fb.group({
+        checkIn: [null, Validators.required],
+        checkOut: [null, Validators.required]
+      });
+
+      get checkInControl() { return this.bookingForm.get('checkIn')!; }
+      get checkOutControl() { return this.bookingForm.get('checkOut')!; }
+
+      constructor(private fb: FormBuilder) {}
+    }
+    ```
+  </Tab>
+
+  <Tab title="Week starts Monday">
+    ```html
+    <flx-datepicker
+      label="Date"
+      [(ngModel)]="date"
+      [firstDayOfWeek]="1">
+    </flx-datepicker>
+    ```
+  </Tab>
+</Tabs>
+
+## Styling
+
+```css
+flx-datepicker {
+  --flx-datepicker-input-height: 40px;
+  --flx-datepicker-border-radius: 4px;
+  --flx-datepicker-border-color: #d1d5db;
+  --flx-datepicker-calendar-background: #ffffff;
+  --flx-datepicker-day-size: 36px;
+  --flx-datepicker-day-border-radius: 50%;
+  --flx-datepicker-selected-background: #3b82f6;
+  --flx-datepicker-selected-color: #ffffff;
+  --flx-datepicker-today-border-color: #3b82f6;
+  --flx-datepicker-disabled-color: #9ca3af;
+  --flx-datepicker-range-background: #dbeafe;
+}
+```
+
+## Accessibility
+
+<Note>
+  The Datepicker component is fully accessible:
+  - Keyboard navigation (Arrow keys, Enter, Escape)
+  - `role="dialog"` for calendar popup
+  - `aria-label` for date buttons
+  - Screen reader announcements for date selection
+  - Focus management and trapped focus in calendar
+</Note>
+
+## Best practices
+
+- Set appropriate `minDate` and `maxDate` constraints
+- Use `disabledDates` for unavailable dates (holidays, blackout dates)
+- Provide clear labels indicating the expected date format
+- For date ranges, validate that end date is after start date
+- Use consistent date formats across your application
+- Consider timezone implications for date-only selections
+
+<Tip>
+  When using date ranges, consider setting the `minDate` of the end date picker to the selected start date to prevent invalid ranges.
+</Tip>
+
+## Related components
+
+- [Input](/angular/form-controls/input) - For manual date entry

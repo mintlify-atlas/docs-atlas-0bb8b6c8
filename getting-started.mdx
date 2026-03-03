@@ -1,0 +1,299 @@
+---
+title: Getting started
+description: Install and configure FlowX.AI UI Toolkit in your application
+---
+
+# Getting started
+
+Get up and running with FlowX.AI UI Toolkit in your Angular or React application. This guide walks you through installation, basic configuration, and rendering your first component.
+
+## Prerequisites
+
+Before you begin, ensure your development environment meets these requirements:
+
+<Tabs>
+  <Tab title="Angular">
+    - Node.js 16.x or higher
+    - Angular 14.x or higher
+    - npm 8.x or higher (or yarn/pnpm equivalent)
+    - FlowX.AI platform access and credentials
+  </Tab>
+  
+  <Tab title="React">
+    - Node.js 16.x or higher
+    - React 18.x or higher
+    - npm 8.x or higher (or yarn/pnpm equivalent)
+    - FlowX.AI platform access and credentials
+  </Tab>
+</Tabs>
+
+## Choose your version
+
+Select the toolkit version that matches your FlowX.AI platform version:
+
+| FlowX.AI Platform | Toolkit Version | Status |
+|-------------------|-----------------|--------|
+| 5.5.x | v10.91.0 | Latest |
+| 5.4.x | v10.59.1 | Stable |
+| 5.3.x | v10.32.4 | Stable |
+| 5.0.x - 5.2.x | v9.153.6 - v10.12.1 | Stable |
+| 4.7.11 | v5.103.6 | LTS |
+| 4.7.0 - 4.7.10 | v5.80.6 - v5.103.5 | Maintenance |
+
+<Note>
+For production applications, use the toolkit version that corresponds to your FlowX.AI platform deployment. Version compatibility ensures all features work correctly.
+</Note>
+
+## Installation
+
+<Steps>
+  <Step title="Install the package">
+    Install the UI Toolkit package for your framework:
+    
+    <CodeGroup>
+    ```bash Angular
+    npm install @flowx/angular-ui-toolkit@latest
+    ```
+    
+    ```bash React
+    npm install @flowx/react-ui-toolkit@latest
+    ```
+    </CodeGroup>
+    
+    <Tip>
+    To install a specific version, replace `@latest` with the version number: `@flowx/angular-ui-toolkit@5.103.6`
+    </Tip>
+  </Step>
+  
+  <Step title="Configure the toolkit">
+    Set up the toolkit configuration with your FlowX.AI platform connection details:
+    
+    <Tabs>
+      <Tab title="Angular">
+        Add the FlowX module to your `app.module.ts`:
+        
+        ```typescript app.module.ts
+        import { NgModule } from '@angular/core';
+        import { BrowserModule } from '@angular/platform-browser';
+        import { FlowxModule } from '@flowx/angular-ui-toolkit';
+        import { AppComponent } from './app.component';
+        
+        @NgModule({
+          declarations: [AppComponent],
+          imports: [
+            BrowserModule,
+            FlowxModule.forRoot({
+              apiUrl: 'https://your-flowx-api.example.com',
+              processApiPath: '/process',
+              authToken: 'your-auth-token',
+              locale: 'en-US'
+            })
+          ],
+          bootstrap: [AppComponent]
+        })
+        export class AppModule { }
+        ```
+      </Tab>
+      
+      <Tab title="React">
+        Wrap your application with the FlowX provider in your root component:
+        
+        ```tsx App.tsx
+        import React from 'react';
+        import { FlowxProvider } from '@flowx/react-ui-toolkit';
+        import { YourMainComponent } from './components/YourMainComponent';
+        
+        function App() {
+          return (
+            <FlowxProvider
+              config={{
+                apiUrl: 'https://your-flowx-api.example.com',
+                processApiPath: '/process',
+                authToken: 'your-auth-token',
+                locale: 'en-US'
+              }}
+            >
+              <YourMainComponent />
+            </FlowxProvider>
+          );
+        }
+        
+        export default App;
+        ```
+      </Tab>
+    </Tabs>
+    
+    <Warning>
+    Never hardcode authentication tokens in production code. Use environment variables or a secure configuration management system.
+    </Warning>
+  </Step>
+  
+  <Step title="Import styles">
+    Import the base styles to ensure components render correctly:
+    
+    <Tabs>
+      <Tab title="Angular">
+        Add the stylesheet import to your `angular.json`:
+        
+        ```json angular.json
+        {
+          "projects": {
+            "your-app": {
+              "architect": {
+                "build": {
+                  "options": {
+                    "styles": [
+                      "src/styles.scss",
+                      "node_modules/@flowx/angular-ui-toolkit/styles/main.scss"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+        ```
+      </Tab>
+      
+      <Tab title="React">
+        Import styles in your main entry file:
+        
+        ```tsx index.tsx
+        import React from 'react';
+        import ReactDOM from 'react-dom/client';
+        import '@flowx/react-ui-toolkit/dist/styles.css';
+        import App from './App';
+        
+        const root = ReactDOM.createRoot(
+          document.getElementById('root') as HTMLElement
+        );
+        root.render(
+          <React.StrictMode>
+            <App />
+          </React.StrictMode>
+        );
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+  
+  <Step title="Use your first component">
+    Start using FlowX components in your application:
+    
+    <Tabs>
+      <Tab title="Angular">
+        ```typescript my-component.component.ts
+        import { Component } from '@angular/core';
+        
+        @Component({
+          selector: 'app-my-component',
+          template: `
+            <flx-process-container
+              [processName]="'customer-onboarding'"
+              [processStartData]="{ customerId: '12345' }"
+            >
+            </flx-process-container>
+          `
+        })
+        export class MyComponent {
+        }
+        ```
+      </Tab>
+      
+      <Tab title="React">
+        ```tsx MyComponent.tsx
+        import React from 'react';
+        import { ProcessContainer } from '@flowx/react-ui-toolkit';
+        
+        export function MyComponent() {
+          return (
+            <ProcessContainer
+              processName="customer-onboarding"
+              processStartData={{ customerId: '12345' }}
+            />
+          );
+        }
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+## Verify installation
+
+Confirm that the toolkit is properly installed:
+
+<CodeGroup>
+```bash Angular
+npm list @flowx/angular-ui-toolkit
+```
+
+```bash React
+npm list @flowx/react-ui-toolkit
+```
+</CodeGroup>
+
+You should see the installed version number in the output.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card
+    title="Installation guide"
+    icon="download"
+    href="/guides/installation"
+  >
+    Detailed installation instructions including advanced configuration options
+  </Card>
+  
+  <Card
+    title="Usage guide"
+    icon="book"
+    href="/guides/usage"
+  >
+    Learn how to use components effectively in your application
+  </Card>
+  
+  <Card
+    title="Theming"
+    icon="palette"
+    href="/guides/theming"
+  >
+    Customize the look and feel to match your brand
+  </Card>
+  
+  <Card
+    title="Best practices"
+    icon="star"
+    href="/guides/best-practices"
+  >
+    Production-ready patterns and recommendations
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+### Module not found error
+
+If you encounter a "module not found" error:
+
+1. Verify the package is installed: `npm list @flowx/[framework]-ui-toolkit`
+2. Clear node_modules and reinstall: `rm -rf node_modules package-lock.json && npm install`
+3. Ensure your package.json lists the correct version
+
+### Styles not loading
+
+If components appear unstyled:
+
+1. Verify the stylesheet import in your configuration
+2. Check browser console for CSS loading errors
+3. Ensure your build tool processes SCSS/CSS files correctly
+
+### API connection issues
+
+If components cannot connect to FlowX.AI:
+
+1. Verify the `apiUrl` in your configuration
+2. Check network tab for failed API requests
+3. Ensure authentication tokens are valid and not expired
+4. Verify CORS settings on your FlowX.AI platform instance

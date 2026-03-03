@@ -1,0 +1,257 @@
+---
+title: Spinner
+description: Loading spinner component for indicating processing or loading states
+icon: loader
+---
+
+The Spinner component provides a visual loading indicator to show that content is being loaded or processed.
+
+## Basic usage
+
+```html
+<flx-spinner></flx-spinner>
+```
+
+## Properties
+
+<ParamField path="size" type="'small' | 'medium' | 'large' | number" default="medium">
+  Size of the spinner. Can use preset sizes or custom pixel value
+</ParamField>
+
+<ParamField path="color" type="string">
+  Color of the spinner (CSS color value)
+</ParamField>
+
+<ParamField path="variant" type="'circle' | 'dots' | 'bars'" default="circle">
+  Visual style of the spinner
+</ParamField>
+
+<ParamField path="overlay" type="boolean" default="false">
+  Shows spinner with semi-transparent overlay
+</ParamField>
+
+<ParamField path="message" type="string">
+  Optional loading message displayed below spinner
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="Basic spinner">
+    ```html
+    <flx-spinner></flx-spinner>
+
+    <flx-spinner size="small"></flx-spinner>
+    <flx-spinner size="medium"></flx-spinner>
+    <flx-spinner size="large"></flx-spinner>
+    ```
+  </Tab>
+
+  <Tab title="With message">
+    ```html
+    <flx-spinner
+      message="Loading data...">
+    </flx-spinner>
+
+    <flx-spinner
+      size="large"
+      message="Processing your request">
+    </flx-spinner>
+    ```
+  </Tab>
+
+  <Tab title="Custom colors">
+    ```html
+    <flx-spinner color="#3b82f6"></flx-spinner>
+    <flx-spinner color="#10b981"></flx-spinner>
+    <flx-spinner color="#f59e0b"></flx-spinner>
+    <flx-spinner color="#ef4444"></flx-spinner>
+    ```
+  </Tab>
+
+  <Tab title="Variants">
+    ```html
+    <flx-spinner variant="circle"></flx-spinner>
+    <flx-spinner variant="dots"></flx-spinner>
+    <flx-spinner variant="bars"></flx-spinner>
+    ```
+  </Tab>
+
+  <Tab title="Overlay spinner">
+    ```html
+    <div class="container">
+      <h3>Content</h3>
+      <p>This content is behind the spinner</p>
+      
+      <flx-spinner
+        *ngIf="isLoading"
+        [overlay]="true"
+        message="Loading...">
+      </flx-spinner>
+    </div>
+    ```
+
+    ```typescript
+    export class ContentLoader {
+      isLoading = true;
+
+      ngOnInit() {
+        this.loadData();
+      }
+
+      async loadData() {
+        this.isLoading = true;
+        await this.dataService.fetchData();
+        this.isLoading = false;
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Inline spinner">
+    ```html
+    <button [disabled]="saving">
+      <flx-spinner
+        *ngIf="saving"
+        size="small">
+      </flx-spinner>
+      <span>{{ saving ? 'Saving...' : 'Save' }}</span>
+    </button>
+    ```
+  </Tab>
+
+  <Tab title="Centered in container">
+    ```html
+    <div class="content-area">
+      <flx-spinner
+        *ngIf="loading; else content"
+        message="Loading content...">
+      </flx-spinner>
+
+      <ng-template #content>
+        <div class="loaded-content">
+          <!-- Your content here -->
+        </div>
+      </ng-template>
+    </div>
+    ```
+
+    ```css
+    .content-area {
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    ```
+  </Tab>
+
+  <Tab title="Custom size">
+    ```html
+    <flx-spinner [size]="64"></flx-spinner>
+    <flx-spinner [size]="48"></flx-spinner>
+    <flx-spinner [size]="32"></flx-spinner>
+    ```
+  </Tab>
+</Tabs>
+
+## Size presets
+
+| Size | Pixels |
+|------|--------|
+| small | 16px |
+| medium | 24px |
+| large | 48px |
+
+## Styling
+
+```css
+flx-spinner {
+  --flx-spinner-color: #3b82f6;
+  --flx-spinner-size: 24px;
+  --flx-spinner-border-width: 2px;
+  --flx-spinner-speed: 1s;
+  --flx-spinner-overlay-background: rgba(255, 255, 255, 0.8);
+  --flx-spinner-overlay-backdrop-blur: 2px;
+  --flx-spinner-message-color: #6b7280;
+  --flx-spinner-message-margin: 12px;
+}
+```
+
+## Common patterns
+
+### Full page loading
+
+```html
+<flx-spinner
+  *ngIf="appLoading"
+  [overlay]="true"
+  size="large"
+  message="Loading application...">
+</flx-spinner>
+
+<div *ngIf="!appLoading" class="app-content">
+  <!-- App content -->
+</div>
+```
+
+### Section loading
+
+```html
+<flx-card>
+  <h3>User Profile</h3>
+  
+  <div *ngIf="!loadingProfile; else loading">
+    <!-- Profile content -->
+  </div>
+
+  <ng-template #loading>
+    <flx-spinner message="Loading profile..."></flx-spinner>
+  </ng-template>
+</flx-card>
+```
+
+### Button loading state
+
+```html
+<button
+  [disabled]="submitting"
+  (click)="onSubmit()">
+  <flx-spinner
+    *ngIf="submitting"
+    size="small"
+    style="margin-right: 8px;">
+  </flx-spinner>
+  {{ submitting ? 'Submitting...' : 'Submit' }}
+</button>
+```
+
+## Accessibility
+
+<Note>
+  The Spinner component provides accessibility support:
+  - `role="status"` for loading indicators
+  - `aria-label` describing the loading state
+  - `aria-live="polite"` for screen reader announcements
+  - Message text is announced to screen readers
+</Note>
+
+## Best practices
+
+- Always show a spinner for operations taking >500ms
+- Provide descriptive messages for long operations
+- Use overlay spinners for full-page loading
+- Use inline/button spinners for component-level loading
+- Consider skeleton screens for better perceived performance
+- Don't nest multiple spinners
+- Match spinner color to your brand
+- Ensure adequate contrast with background
+
+<Tip>
+  For operations that might take a long time, consider showing a progress bar or percentage instead of just a spinner.
+</Tip>
+
+## Related components
+
+- [Message](/angular/message) - For status messages
+- [Button](/angular/button) - For buttons with loading states

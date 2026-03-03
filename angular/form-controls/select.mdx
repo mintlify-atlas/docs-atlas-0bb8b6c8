@@ -1,0 +1,293 @@
+---
+title: Select
+description: Dropdown selection component for choosing one option from a list
+icon: chevron-down
+---
+
+The Select component provides a searchable dropdown for selecting a single option from a list with support for custom rendering and async data.
+
+## Basic usage
+
+```html
+<flx-select
+  label="Country"
+  placeholder="Select a country"
+  [(ngModel)]="selectedCountry"
+  [options]="countries">
+</flx-select>
+```
+
+## Properties
+
+<ParamField path="label" type="string">
+  Label text displayed above the select
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text when no option is selected
+</ParamField>
+
+<ParamField path="value" type="any">
+  Currently selected value
+</ParamField>
+
+<ParamField path="options" type="SelectOption[]" required>
+  Array of options to display. Each option should have `value` and `label` properties
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the select
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Marks the field as required
+</ParamField>
+
+<ParamField path="error" type="boolean | string" default="false">
+  Shows error state. Pass a string to display error message
+</ParamField>
+
+<ParamField path="searchable" type="boolean" default="true">
+  Enables search/filter functionality
+</ParamField>
+
+<ParamField path="clearable" type="boolean" default="false">
+  Shows clear button when option is selected
+</ParamField>
+
+<ParamField path="loading" type="boolean" default="false">
+  Shows loading spinner
+</ParamField>
+
+<ParamField path="helperText" type="string">
+  Helper text displayed below the select
+</ParamField>
+
+## Events
+
+<ParamField path="valueChange" type="EventEmitter<any>">
+  Emitted when the selected value changes
+</ParamField>
+
+<ParamField path="search" type="EventEmitter<string>">
+  Emitted when user types in search box
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="Basic select">
+    ```html
+    <flx-select
+      label="Status"
+      placeholder="Select status"
+      [(ngModel)]="status"
+      [options]="statusOptions">
+    </flx-select>
+    ```
+
+    ```typescript
+    export class StatusSelect {
+      status = 'active';
+      statusOptions = [
+        { value: 'active', label: 'Active' },
+        { value: 'inactive', label: 'Inactive' },
+        { value: 'pending', label: 'Pending' },
+        { value: 'archived', label: 'Archived' }
+      ];
+    }
+    ```
+  </Tab>
+
+  <Tab title="With search">
+    ```html
+    <flx-select
+      label="City"
+      placeholder="Search for a city"
+      [(ngModel)]="selectedCity"
+      [options]="cities"
+      [searchable]="true"
+      [clearable]="true">
+    </flx-select>
+    ```
+
+    ```typescript
+    export class CitySelect {
+      selectedCity: string;
+      cities = [
+        { value: 'ny', label: 'New York' },
+        { value: 'la', label: 'Los Angeles' },
+        { value: 'chicago', label: 'Chicago' },
+        { value: 'houston', label: 'Houston' },
+        // ... more cities
+      ];
+    }
+    ```
+  </Tab>
+
+  <Tab title="Async loading">
+    ```html
+    <flx-select
+      label="User"
+      placeholder="Search users"
+      [(ngModel)]="selectedUser"
+      [options]="users"
+      [loading]="isLoading"
+      [searchable]="true"
+      (search)="searchUsers($event)">
+    </flx-select>
+    ```
+
+    ```typescript
+    import { Subject } from 'rxjs';
+    import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+
+    export class UserSelect implements OnInit {
+      selectedUser: string;
+      users: SelectOption[] = [];
+      isLoading = false;
+      private searchSubject = new Subject<string>();
+
+      ngOnInit() {
+        this.searchSubject.pipe(
+          debounceTime(300),
+          distinctUntilChanged()
+        ).subscribe(query => {
+          this.loadUsers(query);
+        });
+      }
+
+      searchUsers(query: string) {
+        this.searchSubject.next(query);
+      }
+
+      async loadUsers(query: string) {
+        this.isLoading = true;
+        const results = await this.userService.search(query);
+        this.users = results.map(user => ({
+          value: user.id,
+          label: user.name
+        }));
+        this.isLoading = false;
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Custom option template">
+    ```html
+    <flx-select
+      label="Team member"
+      [(ngModel)]="selectedMember"
+      [options]="members">
+      <ng-template #optionTemplate let-option>
+        <div class="member-option">
+          <img [src]="option.avatar" [alt]="option.label" />
+          <div>
+            <div class="name">{{ option.label }}</div>
+            <div class="role">{{ option.role }}</div>
+          </div>
+        </div>
+      </ng-template>
+    </flx-select>
+    ```
+
+    ```typescript
+    export class MemberSelect {
+      selectedMember: string;
+      members = [
+        {
+          value: '1',
+          label: 'John Doe',
+          role: 'Developer',
+          avatar: '/avatars/john.jpg'
+        },
+        {
+          value: '2',
+          label: 'Jane Smith',
+          role: 'Designer',
+          avatar: '/avatars/jane.jpg'
+        }
+      ];
+    }
+    ```
+  </Tab>
+
+  <Tab title="Reactive forms">
+    ```html
+    <form [formGroup]="profileForm">
+      <flx-select
+        label="Department"
+        formControlName="department"
+        [options]="departments"
+        [error]="departmentControl.invalid && departmentControl.touched"
+        helperText="Select your department">
+      </flx-select>
+    </form>
+    ```
+
+    ```typescript
+    import { FormBuilder, Validators } from '@angular/forms';
+
+    export class ProfileForm {
+      profileForm = this.fb.group({
+        department: ['', Validators.required]
+      });
+
+      departments = [
+        { value: 'eng', label: 'Engineering' },
+        { value: 'design', label: 'Design' },
+        { value: 'marketing', label: 'Marketing' },
+        { value: 'sales', label: 'Sales' }
+      ];
+
+      get departmentControl() { return this.profileForm.get('department')!; }
+
+      constructor(private fb: FormBuilder) {}
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Styling
+
+```css
+flx-select {
+  --flx-select-height: 40px;
+  --flx-select-border-radius: 4px;
+  --flx-select-border-color: #d1d5db;
+  --flx-select-focus-border-color: #3b82f6;
+  --flx-select-error-border-color: #ef4444;
+  --flx-select-background: #ffffff;
+  --flx-select-dropdown-max-height: 300px;
+  --flx-select-option-padding: 8px 12px;
+  --flx-select-option-hover-background: #f3f4f6;
+  --flx-select-option-selected-background: #dbeafe;
+}
+```
+
+## Accessibility
+
+<Note>
+  The Select component is fully accessible:
+  - Keyboard navigation (Arrow keys, Enter, Escape)
+  - `role="combobox"` with proper ARIA attributes
+  - `aria-expanded`, `aria-activedescendant` for dropdown state
+  - Screen reader announcements for selection changes
+  - Focus management
+</Note>
+
+## Best practices
+
+- Use searchable select for lists with more than 10 options
+- Provide clear labels and placeholder text
+- Enable clearable for optional fields
+- Use async loading for large datasets
+- Group related options when appropriate
+- Consider MultiSelect for multiple selections
+
+## Related components
+
+- [MultiSelect](/angular/form-controls/multiselect) - Multiple option selection
+- [Radio](/angular/form-controls/radio) - For 2-5 options
+- [Nested Select](/angular/nested-select) - Hierarchical selection

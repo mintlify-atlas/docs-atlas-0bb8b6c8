@@ -1,0 +1,269 @@
+---
+title: Slider
+description: Slider control for selecting a numeric value within a range
+icon: sliders
+---
+
+The Slider component allows users to select a value or range of values by dragging a handle along a track.
+
+## Basic usage
+
+```html
+<flx-slider
+  label="Volume"
+  [(ngModel)]="volume"
+  [min]="0"
+  [max]="100">
+</flx-slider>
+```
+
+## Properties
+
+<ParamField path="label" type="string">
+  Label text displayed above the slider
+</ParamField>
+
+<ParamField path="value" type="number | [number, number]">
+  Current value or range values
+</ParamField>
+
+<ParamField path="min" type="number" default="0">
+  Minimum value
+</ParamField>
+
+<ParamField path="max" type="number" default="100">
+  Maximum value
+</ParamField>
+
+<ParamField path="step" type="number" default="1">
+  Increment step value
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the slider
+</ParamField>
+
+<ParamField path="showValue" type="boolean" default="true">
+  Shows current value(s) display
+</ParamField>
+
+<ParamField path="showTicks" type="boolean" default="false">
+  Shows tick marks along the track
+</ParamField>
+
+<ParamField path="range" type="boolean" default="false">
+  Enables range selection with two handles
+</ParamField>
+
+<ParamField path="vertical" type="boolean" default="false">
+  Displays slider vertically
+</ParamField>
+
+<ParamField path="marks" type="{ value: number, label: string }[]">
+  Custom marks to display along the track
+</ParamField>
+
+## Events
+
+<ParamField path="valueChange" type="EventEmitter<number | [number, number]>">
+  Emitted when value changes
+</ParamField>
+
+<ParamField path="dragStart" type="EventEmitter<void>">
+  Emitted when dragging starts
+</ParamField>
+
+<ParamField path="dragEnd" type="EventEmitter<void>">
+  Emitted when dragging ends
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="Basic slider">
+    ```html
+    <flx-slider
+      label="Brightness"
+      [(ngModel)]="brightness"
+      [min]="0"
+      [max]="100"
+      [step]="5">
+    </flx-slider>
+
+    <p>Current brightness: {{ brightness }}%</p>
+    ```
+
+    ```typescript
+    export class BrightnessControl {
+      brightness = 50;
+    }
+    ```
+  </Tab>
+
+  <Tab title="With custom steps">
+    ```html
+    <flx-slider
+      label="Price"
+      [(ngModel)]="price"
+      [min]="0"
+      [max]="1000"
+      [step]="50">
+    </flx-slider>
+    ```
+  </Tab>
+
+  <Tab title="Range slider">
+    ```html
+    <flx-slider
+      label="Price range"
+      [(ngModel)]="priceRange"
+      [min]="0"
+      [max]="1000"
+      [step]="10"
+      [range]="true">
+    </flx-slider>
+
+    <p>{{ priceRange[0] }} - {{ priceRange[1] }}</p>
+    ```
+
+    ```typescript
+    export class PriceFilter {
+      priceRange = [200, 800];
+    }
+    ```
+  </Tab>
+
+  <Tab title="With marks">
+    ```html
+    <flx-slider
+      label="Size"
+      [(ngModel)]="size"
+      [min]="0"
+      [max]="4"
+      [step]="1"
+      [marks]="sizeMarks">
+    </flx-slider>
+    ```
+
+    ```typescript
+    export class SizeSelector {
+      size = 2;
+      sizeMarks = [
+        { value: 0, label: 'XS' },
+        { value: 1, label: 'S' },
+        { value: 2, label: 'M' },
+        { value: 3, label: 'L' },
+        { value: 4, label: 'XL' }
+      ];
+    }
+    ```
+  </Tab>
+
+  <Tab title="With ticks">
+    ```html
+    <flx-slider
+      label="Rating"
+      [(ngModel)]="rating"
+      [min]="1"
+      [max]="5"
+      [step]="1"
+      [showTicks]="true">
+    </flx-slider>
+    ```
+  </Tab>
+
+  <Tab title="Vertical slider">
+    ```html
+    <div style="height: 200px;">
+      <flx-slider
+        label="Temperature"
+        [(ngModel)]="temperature"
+        [min]="0"
+        [max]="40"
+        [vertical]="true">
+      </flx-slider>
+    </div>
+    ```
+  </Tab>
+
+  <Tab title="Reactive forms">
+    ```html
+    <form [formGroup]="settingsForm">
+      <flx-slider
+        label="Timeout (seconds)"
+        formControlName="timeout"
+        [min]="5"
+        [max]="60"
+        [step]="5">
+      </flx-slider>
+
+      <flx-slider
+        label="Max connections"
+        formControlName="maxConnections"
+        [min]="10"
+        [max]="100"
+        [step]="10">
+      </flx-slider>
+    </form>
+    ```
+
+    ```typescript
+    import { FormBuilder } from '@angular/forms';
+
+    export class SettingsForm {
+      settingsForm = this.fb.group({
+        timeout: [30],
+        maxConnections: [50]
+      });
+
+      constructor(private fb: FormBuilder) {}
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Styling
+
+```css
+flx-slider {
+  --flx-slider-track-height: 4px;
+  --flx-slider-track-background: #e5e7eb;
+  --flx-slider-track-active-background: #3b82f6;
+  --flx-slider-handle-size: 16px;
+  --flx-slider-handle-background: #ffffff;
+  --flx-slider-handle-border: 2px solid #3b82f6;
+  --flx-slider-handle-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  --flx-slider-tick-size: 2px;
+  --flx-slider-tick-color: #9ca3af;
+}
+```
+
+## Accessibility
+
+<Note>
+  The Slider component is fully accessible:
+  - `role="slider"` with appropriate ARIA attributes
+  - `aria-valuemin`, `aria-valuemax`, `aria-valuenow`
+  - `aria-valuetext` for labeled values
+  - Keyboard control (Arrow keys, Home, End, Page Up/Down)
+  - Focus indicators
+</Note>
+
+## Best practices
+
+- Set appropriate `min`, `max`, and `step` values for your use case
+- Use `marks` for discrete value sets with labels
+- Enable `showValue` to provide visual feedback
+- Consider using `showTicks` for discrete steps
+- Use range sliders for filtering by ranges
+- Provide labels that clearly indicate what the slider controls
+- For critical values, consider pairing with a numeric input
+
+<Tip>
+  For sliders controlling sensitive values (like volume or price), consider using smaller step values and enabling ticks for better precision.
+</Tip>
+
+## Related components
+
+- [Input](/angular/form-controls/input) - For precise numeric entry
+- [Segmented Button](/angular/form-controls/segmented-button) - For discrete value selection

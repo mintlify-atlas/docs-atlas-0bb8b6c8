@@ -1,0 +1,303 @@
+---
+title: Switch
+description: Toggle switch component for binary on/off choices
+icon: toggle-large-on
+---
+
+The Switch component provides a toggle control for turning options on or off with a sliding animation.
+
+## Basic usage
+
+```html
+<flx-switch
+  label="Enable notifications"
+  [(ngModel)]="notificationsEnabled">
+</flx-switch>
+```
+
+## Properties
+
+<ParamField path="label" type="string">
+  Label text displayed next to the switch
+</ParamField>
+
+<ParamField path="checked" type="boolean" default="false">
+  Whether the switch is on
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disables the switch
+</ParamField>
+
+<ParamField path="labelPosition" type="'before' | 'after'" default="after">
+  Position of the label relative to the switch
+</ParamField>
+
+<ParamField path="size" type="'small' | 'medium' | 'large'" default="medium">
+  Size of the switch
+</ParamField>
+
+<ParamField path="color" type="string">
+  Custom color for the active state
+</ParamField>
+
+## Events
+
+<ParamField path="checkedChange" type="EventEmitter<boolean>">
+  Emitted when the switch state changes
+</ParamField>
+
+## Examples
+
+<Tabs>
+  <Tab title="Basic switches">
+    ```html
+    <flx-switch
+      label="Dark mode"
+      [(ngModel)]="darkMode">
+    </flx-switch>
+
+    <flx-switch
+      label="Auto-save"
+      [(ngModel)]="autoSave">
+    </flx-switch>
+
+    <flx-switch
+      label="Email notifications"
+      [(ngModel)]="emailNotifications">
+    </flx-switch>
+    ```
+
+    ```typescript
+    export class Settings {
+      darkMode = false;
+      autoSave = true;
+      emailNotifications = true;
+    }
+    ```
+  </Tab>
+
+  <Tab title="Sizes">
+    ```html
+    <flx-switch
+      label="Small switch"
+      size="small"
+      [(ngModel)]="value1">
+    </flx-switch>
+
+    <flx-switch
+      label="Medium switch"
+      size="medium"
+      [(ngModel)]="value2">
+    </flx-switch>
+
+    <flx-switch
+      label="Large switch"
+      size="large"
+      [(ngModel)]="value3">
+    </flx-switch>
+    ```
+  </Tab>
+
+  <Tab title="Label positions">
+    ```html
+    <flx-switch
+      label="Label after (default)"
+      labelPosition="after"
+      [(ngModel)]="value1">
+    </flx-switch>
+
+    <flx-switch
+      label="Label before"
+      labelPosition="before"
+      [(ngModel)]="value2">
+    </flx-switch>
+    ```
+  </Tab>
+
+  <Tab title="Disabled state">
+    ```html
+    <flx-switch
+      label="Disabled (off)"
+      [disabled]="true"
+      [(ngModel)]="disabledOff">
+    </flx-switch>
+
+    <flx-switch
+      label="Disabled (on)"
+      [disabled]="true"
+      [(ngModel)]="disabledOn">
+    </flx-switch>
+    ```
+
+    ```typescript
+    export class DisabledExample {
+      disabledOff = false;
+      disabledOn = true;
+    }
+    ```
+  </Tab>
+
+  <Tab title="Reactive forms">
+    ```html
+    <form [formGroup]="preferencesForm">
+      <flx-switch
+        label="Enable two-factor authentication"
+        formControlName="twoFactor">
+      </flx-switch>
+
+      <flx-switch
+        label="Show profile publicly"
+        formControlName="publicProfile">
+      </flx-switch>
+
+      <flx-switch
+        label="Send weekly digest"
+        formControlName="weeklyDigest">
+      </flx-switch>
+    </form>
+    ```
+
+    ```typescript
+    import { FormBuilder } from '@angular/forms';
+
+    export class PreferencesForm {
+      preferencesForm = this.fb.group({
+        twoFactor: [false],
+        publicProfile: [true],
+        weeklyDigest: [true]
+      });
+
+      constructor(private fb: FormBuilder) {}
+    }
+    ```
+  </Tab>
+
+  <Tab title="With change handler">
+    ```html
+    <flx-switch
+      label="Maintenance mode"
+      [(ngModel)]="maintenanceMode"
+      (checkedChange)="onMaintenanceModeChange($event)">
+    </flx-switch>
+    ```
+
+    ```typescript
+    export class AdminPanel {
+      maintenanceMode = false;
+
+      onMaintenanceModeChange(enabled: boolean) {
+        if (enabled) {
+          this.enableMaintenanceMode();
+        } else {
+          this.disableMaintenanceMode();
+        }
+      }
+
+      enableMaintenanceMode() {
+        console.log('Maintenance mode enabled');
+        // API call to enable maintenance mode
+      }
+
+      disableMaintenanceMode() {
+        console.log('Maintenance mode disabled');
+        // API call to disable maintenance mode
+      }
+    }
+    ```
+  </Tab>
+
+  <Tab title="Settings list">
+    ```html
+    <div class="settings-list">
+      <div class="setting-item">
+        <div class="setting-info">
+          <h4>Push notifications</h4>
+          <p>Receive notifications on your device</p>
+        </div>
+        <flx-switch
+          [(ngModel)]="settings.pushNotifications"
+          labelPosition="before">
+        </flx-switch>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-info">
+          <h4>Email digest</h4>
+          <p>Get a daily summary via email</p>
+        </div>
+        <flx-switch
+          [(ngModel)]="settings.emailDigest"
+          labelPosition="before">
+        </flx-switch>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-info">
+          <h4>Auto-update</h4>
+          <p>Automatically install updates</p>
+        </div>
+        <flx-switch
+          [(ngModel)]="settings.autoUpdate"
+          labelPosition="before">
+        </flx-switch>
+      </div>
+    </div>
+    ```
+  </Tab>
+</Tabs>
+
+## Styling
+
+```css
+flx-switch {
+  --flx-switch-width: 44px;
+  --flx-switch-height: 24px;
+  --flx-switch-track-background: #d1d5db;
+  --flx-switch-track-checked-background: #3b82f6;
+  --flx-switch-handle-size: 20px;
+  --flx-switch-handle-background: #ffffff;
+  --flx-switch-border-radius: 12px;
+  --flx-switch-disabled-opacity: 0.5;
+  --flx-switch-transition-duration: 200ms;
+}
+```
+
+## Accessibility
+
+<Note>
+  The Switch component provides full accessibility:
+  - `role="switch"` with `aria-checked` state
+  - Space key toggles the switch
+  - Focus indicators
+  - Proper label association
+  - Disabled state handling
+</Note>
+
+## Switch vs Checkbox
+
+<Tip>
+  Use Switch for settings that take immediate effect (like toggling dark mode). Use Checkbox for form selections that require submission (like accepting terms).
+</Tip>
+
+| Use Switch when | Use Checkbox when |
+|----------------|------------------|
+| Effect is immediate | Part of a form submission |
+| Binary on/off state | Multiple selections allowed |
+| System/app settings | Agreement/consent |
+| Real-time toggles | Data collection |
+
+## Best practices
+
+- Use clear, action-oriented labels ("Enable notifications" not "Notifications")
+- Provide immediate visual feedback when state changes
+- Show a loading state for switches that trigger async operations
+- Group related switches together
+- Consider adding descriptions for complex settings
+- Use consistent switch placement in settings lists
+
+## Related components
+
+- [Checkbox](/angular/form-controls/checkbox) - For multiple selections or form submissions
+- [Segmented Button](/angular/form-controls/segmented-button) - For multiple mutually exclusive options
+- [Radio](/angular/form-controls/radio) - For single selection from multiple options
